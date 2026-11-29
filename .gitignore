@@ -1,0 +1,63 @@
+# Environment & Database Credentials
+.env
+.env.*
+!.env.example
+!.env.mock
+
+# Real Clinical Databases (PhysioNet DUA Strict Exclusion)
+mimic-iv-3.1/
+eicu数据库/
+data/raw/
+data/interim/
+data/processed/
+data/omics_raw/
+data/omics_processed/
+*.duckdb
+*.duckdb.wal
+
+# Block Patient-Level & Large Omics Flat/Columnar/Binary Exports by Default
+*.csv
+*.csv.gz
+*.tsv
+*.tsv.gz
+*.txt.gz
+*.bgz
+*.xlsx
+*.h5ad
+*.parquet
+*.feather
+*.rds
+*.rda
+*.RData
+
+# Allow Synthetic Mock Data & Sanitized Aggregate/Omics Inventory Tables Only
+!data/mock/
+!data/mock/**
+!outputs/aggregates/*.csv
+!outputs/aggregates/tte/*.csv
+!outputs/omics/*.json
+!outputs/omics/*.csv
+!outputs/omics/mr/*.json
+!outputs/omics/mr/*.csv
+
+# Python / R / OS Artifacts
+.venv/
+.uv-bin/
+.uv-python/
+.r-env/
+.mamba-bin/
+.mamba-pkgs/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.Rproj.user/
+.Rhistory
+.DS_Store
+
+# Generated Publication Submission Package (Local Export)
+Manuscript_Tables_and_Figures/
+NC_Submission_Package/
+NC_Final_Upload_Bundle/
