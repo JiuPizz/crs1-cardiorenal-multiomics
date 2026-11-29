@@ -3,10 +3,8 @@ message: "If you use this software, please cite the accompanying manuscript and 
 title: "Dynamic cardiorenal subphenotyping and multi-omics triangulation in acute heart failure and shock"
 type: software
 license: MIT
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-11-29"
 authors:
   - family-names: "Zhao"
     given-names: "Lei"
-    affiliation: "[Your Department and Institution Name]"
-    orcid: "https://orcid.org/[0000-0000-0000-0000]"
