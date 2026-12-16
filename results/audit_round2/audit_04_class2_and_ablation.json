@@ -1,0 +1,1690 @@
+{
+  "audit_id": "audit_04_class2_and_ablation",
+  "generated_at_utc": "2026-12-16T10:55:09Z",
+  "execution_mode": "real",
+  "privacy_guard": {
+    "small_cell_threshold": 10,
+    "individual_rows_exported": false,
+    "extrema_excluded": true
+  },
+  "part1_class2_early_krt_confounding": {
+    "mimic_no_early_krt_refit_vs_primary": {
+      "n_compared_masked": 8392,
+      "overall_agreement_pct": 97.59,
+      "unweighted_kappa": 0.9159,
+      "quadratic_weighted_kappa": 0.9577,
+      "per_class": {
+        "Class_1": {
+          "recall": 0.9733,
+          "precision": 0.9983,
+          "jaccard": 0.9716
+        },
+        "Class_2": {
+          "recall": 0.9933,
+          "precision": 0.7192,
+          "jaccard": 0.7157
+        },
+        "Class_3": {
+          "recall": 0.9892,
+          "precision": 0.9798,
+          "jaccard": 0.9695
+        }
+      },
+      "transition_matrix_3x3_masked": {
+        "Ref_C1": {
+          "Alt_C1": 6921,
+          "Alt_C2": 173,
+          "Alt_C3": 17
+        },
+        "Ref_C2": {
+          "Alt_C1": "<10",
+          "Alt_C2": 443,
+          "Alt_C3": 0
+        },
+        "Ref_C3": {
+          "Alt_C1": "<10",
+          "Alt_C2": 0,
+          "Alt_C3": 826
+        }
+      }
+    },
+    "eicu_no_early_krt_frozen_vs_primary": {
+      "n_compared_masked": 8917,
+      "overall_agreement_pct": 97.7,
+      "unweighted_kappa": 0.9047,
+      "quadratic_weighted_kappa": 0.9466,
+      "per_class": {
+        "Class_1": {
+          "recall": 0.9758,
+          "precision": 0.9979,
+          "jaccard": 0.9738
+        },
+        "Class_2": {
+          "recall": 0.9922,
+          "precision": 0.7431,
+          "jaccard": 0.7388
+        },
+        "Class_3": {
+          "recall": 0.9798,
+          "precision": 0.9782,
+          "jaccard": 0.9589
+        }
+      },
+      "transition_matrix_3x3_masked": {
+        "Ref_C1": {
+          "Alt_C1": 7620,
+          "Alt_C2": 176,
+          "Alt_C3": 13
+        },
+        "Ref_C2": {
+          "Alt_C1": "<10",
+          "Alt_C2": 509,
+          "Alt_C3": 0
+        },
+        "Ref_C3": {
+          "Alt_C1": 12,
+          "Alt_C2": 0,
+          "Alt_C3": 583
+        }
+      }
+    },
+    "eicu_no_early_krt_refit_vs_primary": {
+      "n_compared_masked": 8917,
+      "overall_agreement_pct": 14.65,
+      "unweighted_kappa": -0.016,
+      "quadratic_weighted_kappa": -0.0077,
+      "per_class": {
+        "Class_1": {
+          "recall": 0.1129,
+          "precision": 0.8481,
+          "jaccard": 0.1107
+        },
+        "Class_2": {
+          "recall": 0.039,
+          "precision": 0.0171,
+          "jaccard": 0.012
+        },
+        "Class_3": {
+          "recall": 0.679,
+          "precision": 0.0602,
+          "jaccard": 0.0585
+        }
+      },
+      "transition_matrix_3x3_masked": {
+        "Ref_C1": {
+          "Alt_C1": 882,
+          "Alt_C2": 994,
+          "Alt_C3": 5933
+        },
+        "Ref_C2": {
+          "Alt_C1": 120,
+          "Alt_C2": 20,
+          "Alt_C3": 373
+        },
+        "Ref_C3": {
+          "Alt_C1": 38,
+          "Alt_C2": 153,
+          "Alt_C3": 404
+        }
+      }
+    },
+    "pre_krt_censored_0_72h_trajectories": {
+      "mimic": {
+        "Class_1": [
+          {
+            "window_idx": 0,
+            "window_label": "0-12h",
+            "scr_mg_dl": {
+              "n_masked": 6619,
+              "median": 1.1,
+              "q25": 0.85,
+              "q75": 1.6
+            },
+            "urine_output_ml": {
+              "n_masked": 6945,
+              "median": 795,
+              "q25": 450,
+              "q75": 1360
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 7103,
+              "median": 757,
+              "q25": -503,
+              "q75": 3430
+            },
+            "map_mmhg": {
+              "n_masked": 7093,
+              "median": 77,
+              "q25": 70.3,
+              "q75": 84.9
+            }
+          },
+          {
+            "window_idx": 1,
+            "window_label": "12-24h",
+            "scr_mg_dl": {
+              "n_masked": 5405,
+              "median": 1.2,
+              "q25": 0.9,
+              "q75": 1.7
+            },
+            "urine_output_ml": {
+              "n_masked": 6963,
+              "median": 730,
+              "q25": 440,
+              "q75": 1210
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 7105,
+              "median": 420,
+              "q25": -409,
+              "q75": 1788
+            },
+            "map_mmhg": {
+              "n_masked": 6999,
+              "median": 75.4,
+              "q25": 69.3,
+              "q75": 83.4
+            }
+          },
+          {
+            "window_idx": 2,
+            "window_label": "24-36h",
+            "scr_mg_dl": {
+              "n_masked": 5063,
+              "median": 1.2,
+              "q25": 0.9,
+              "q75": 1.7
+            },
+            "urine_output_ml": {
+              "n_masked": 6564,
+              "median": 700,
+              "q25": 400,
+              "q75": 1220
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 6893,
+              "median": 136,
+              "q25": -416,
+              "q75": 1144
+            },
+            "map_mmhg": {
+              "n_masked": 6757,
+              "median": 75.8,
+              "q25": 69.6,
+              "q75": 83.9
+            }
+          },
+          {
+            "window_idx": 3,
+            "window_label": "36-48h",
+            "scr_mg_dl": {
+              "n_masked": 3849,
+              "median": 1.2,
+              "q25": 0.9,
+              "q75": 1.7
+            },
+            "urine_output_ml": {
+              "n_masked": 5377,
+              "median": 770,
+              "q25": 440,
+              "q75": 1333
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 5617,
+              "median": 106,
+              "q25": -485,
+              "q75": 999
+            },
+            "map_mmhg": {
+              "n_masked": 5523,
+              "median": 76.4,
+              "q25": 70,
+              "q75": 84.6
+            }
+          },
+          {
+            "window_idx": 4,
+            "window_label": "48-60h",
+            "scr_mg_dl": {
+              "n_masked": 3393,
+              "median": 1.2,
+              "q25": 0.8,
+              "q75": 1.7
+            },
+            "urine_output_ml": {
+              "n_masked": 4455,
+              "median": 795,
+              "q25": 430,
+              "q75": 1350
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 4673,
+              "median": 28,
+              "q25": -510,
+              "q75": 837
+            },
+            "map_mmhg": {
+              "n_masked": 4569,
+              "median": 76.2,
+              "q25": 69.7,
+              "q75": 84.8
+            }
+          },
+          {
+            "window_idx": 5,
+            "window_label": "60-72h",
+            "scr_mg_dl": {
+              "n_masked": 2643,
+              "median": 1.1,
+              "q25": 0.8,
+              "q75": 1.62
+            },
+            "urine_output_ml": {
+              "n_masked": 3742,
+              "median": 870,
+              "q25": 475,
+              "q75": 1450
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 3899,
+              "median": 35,
+              "q25": -567,
+              "q75": 856
+            },
+            "map_mmhg": {
+              "n_masked": 3806,
+              "median": 77.1,
+              "q25": 70.3,
+              "q75": 85.9
+            }
+          }
+        ],
+        "Class_2": [
+          {
+            "window_idx": 0,
+            "window_label": "0-12h",
+            "scr_mg_dl": {
+              "n_masked": 485,
+              "median": 2.1,
+              "q25": 1.5,
+              "q75": 3.25
+            },
+            "urine_output_ml": {
+              "n_masked": 480,
+              "median": 600,
+              "q25": 298,
+              "q75": 1310
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 487,
+              "median": 1754,
+              "q25": -213,
+              "q75": 5029
+            },
+            "map_mmhg": {
+              "n_masked": 488,
+              "median": 73.7,
+              "q25": 67.7,
+              "q75": 80.4
+            }
+          },
+          {
+            "window_idx": 1,
+            "window_label": "12-24h",
+            "scr_mg_dl": {
+              "n_masked": 384,
+              "median": 1.8,
+              "q25": 1.2,
+              "q75": 2.82
+            },
+            "urine_output_ml": {
+              "n_masked": 451,
+              "median": 800,
+              "q25": 460,
+              "q75": 1418
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 457,
+              "median": 500,
+              "q25": -500,
+              "q75": 2719
+            },
+            "map_mmhg": {
+              "n_masked": 442,
+              "median": 73.2,
+              "q25": 68.3,
+              "q75": 79.9
+            }
+          },
+          {
+            "window_idx": 2,
+            "window_label": "24-36h",
+            "scr_mg_dl": {
+              "n_masked": 380,
+              "median": 1.45,
+              "q25": 1,
+              "q75": 2.3
+            },
+            "urine_output_ml": {
+              "n_masked": 429,
+              "median": 800,
+              "q25": 500,
+              "q75": 1400
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 438,
+              "median": 242,
+              "q25": -456,
+              "q75": 1725
+            },
+            "map_mmhg": {
+              "n_masked": 425,
+              "median": 74,
+              "q25": 69.5,
+              "q75": 80.6
+            }
+          },
+          {
+            "window_idx": 3,
+            "window_label": "36-48h",
+            "scr_mg_dl": {
+              "n_masked": 310,
+              "median": 1.2,
+              "q25": 0.84,
+              "q75": 1.85
+            },
+            "urine_output_ml": {
+              "n_masked": 400,
+              "median": 850,
+              "q25": 471,
+              "q75": 1450
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 409,
+              "median": 92,
+              "q25": -550,
+              "q75": 1270
+            },
+            "map_mmhg": {
+              "n_masked": 395,
+              "median": 75.5,
+              "q25": 70,
+              "q75": 83.2
+            }
+          },
+          {
+            "window_idx": 4,
+            "window_label": "48-60h",
+            "scr_mg_dl": {
+              "n_masked": 289,
+              "median": 1.05,
+              "q25": 0.7,
+              "q75": 1.6
+            },
+            "urine_output_ml": {
+              "n_masked": 342,
+              "median": 878,
+              "q25": 464,
+              "q75": 1434
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 358,
+              "median": 79,
+              "q25": -560,
+              "q75": 1068
+            },
+            "map_mmhg": {
+              "n_masked": 347,
+              "median": 76.1,
+              "q25": 70.3,
+              "q75": 84.7
+            }
+          },
+          {
+            "window_idx": 5,
+            "window_label": "60-72h",
+            "scr_mg_dl": {
+              "n_masked": 219,
+              "median": 1,
+              "q25": 0.7,
+              "q75": 1.45
+            },
+            "urine_output_ml": {
+              "n_masked": 305,
+              "median": 815,
+              "q25": 495,
+              "q75": 1320
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 318,
+              "median": 115,
+              "q25": -490,
+              "q75": 1034
+            },
+            "map_mmhg": {
+              "n_masked": 306,
+              "median": 78,
+              "q25": 71.2,
+              "q75": 87.3
+            }
+          }
+        ],
+        "Class_3": [
+          {
+            "window_idx": 0,
+            "window_label": "0-12h",
+            "scr_mg_dl": {
+              "n_masked": 846,
+              "median": 1.3,
+              "q25": 0.9,
+              "q75": 1.8
+            },
+            "urine_output_ml": {
+              "n_masked": 864,
+              "median": 510,
+              "q25": 300,
+              "q75": 896
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 877,
+              "median": 2787,
+              "q25": -70,
+              "q75": 7522
+            },
+            "map_mmhg": {
+              "n_masked": 871,
+              "median": 75,
+              "q25": 69.1,
+              "q75": 81.9
+            }
+          },
+          {
+            "window_idx": 1,
+            "window_label": "12-24h",
+            "scr_mg_dl": {
+              "n_masked": 789,
+              "median": 1.6,
+              "q25": 1.1,
+              "q75": 2.3
+            },
+            "urine_output_ml": {
+              "n_masked": 859,
+              "median": 425,
+              "q25": 222,
+              "q75": 800
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 876,
+              "median": 2053,
+              "q25": 238,
+              "q75": 4486
+            },
+            "map_mmhg": {
+              "n_masked": 854,
+              "median": 72.4,
+              "q25": 66.8,
+              "q75": 78.7
+            }
+          },
+          {
+            "window_idx": 2,
+            "window_label": "24-36h",
+            "scr_mg_dl": {
+              "n_masked": 739,
+              "median": 2,
+              "q25": 1.4,
+              "q75": 2.74
+            },
+            "urine_output_ml": {
+              "n_masked": 841,
+              "median": 458,
+              "q25": 200,
+              "q75": 900
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 857,
+              "median": 1222,
+              "q25": -36,
+              "q75": 3346
+            },
+            "map_mmhg": {
+              "n_masked": 830,
+              "median": 71.9,
+              "q25": 66.5,
+              "q75": 78
+            }
+          },
+          {
+            "window_idx": 3,
+            "window_label": "36-48h",
+            "scr_mg_dl": {
+              "n_masked": 700,
+              "median": 2.2,
+              "q25": 1.5,
+              "q75": 3
+            },
+            "urine_output_ml": {
+              "n_masked": 783,
+              "median": 455,
+              "q25": 200,
+              "q75": 952
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 800,
+              "median": 877,
+              "q25": -125,
+              "q75": 2900
+            },
+            "map_mmhg": {
+              "n_masked": 765,
+              "median": 71.5,
+              "q25": 66.9,
+              "q75": 78.8
+            }
+          },
+          {
+            "window_idx": 4,
+            "window_label": "48-60h",
+            "scr_mg_dl": {
+              "n_masked": 590,
+              "median": 2.4,
+              "q25": 1.7,
+              "q75": 3.35
+            },
+            "urine_output_ml": {
+              "n_masked": 708,
+              "median": 582,
+              "q25": 236,
+              "q75": 1122
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 725,
+              "median": 563,
+              "q25": -260,
+              "q75": 2466
+            },
+            "map_mmhg": {
+              "n_masked": 692,
+              "median": 73,
+              "q25": 67.6,
+              "q75": 79.5
+            }
+          },
+          {
+            "window_idx": 5,
+            "window_label": "60-72h",
+            "scr_mg_dl": {
+              "n_masked": 530,
+              "median": 2.5,
+              "q25": 1.7,
+              "q75": 3.4
+            },
+            "urine_output_ml": {
+              "n_masked": 620,
+              "median": 719,
+              "q25": 314,
+              "q75": 1350
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 634,
+              "median": 437,
+              "q25": -384,
+              "q75": 1952
+            },
+            "map_mmhg": {
+              "n_masked": 616,
+              "median": 73.1,
+              "q25": 67.6,
+              "q75": 79.4
+            }
+          }
+        ]
+      },
+      "eicu": {
+        "Class_1": [
+          {
+            "window_idx": 0,
+            "window_label": "0-12h",
+            "scr_mg_dl": {
+              "n_masked": 5211,
+              "median": 1.26,
+              "q25": 0.9,
+              "q75": 1.84
+            },
+            "urine_output_ml": {
+              "n_masked": 5080,
+              "median": 890,
+              "q25": 450,
+              "q75": 1551
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 6261,
+              "median": -445,
+              "q25": -1115,
+              "q75": 81
+            },
+            "map_mmhg": {
+              "n_masked": 7755,
+              "median": 78.4,
+              "q25": 70.5,
+              "q75": 88.6
+            }
+          },
+          {
+            "window_idx": 1,
+            "window_label": "12-24h",
+            "scr_mg_dl": {
+              "n_masked": 4375,
+              "median": 1.26,
+              "q25": 0.9,
+              "q75": 1.86
+            },
+            "urine_output_ml": {
+              "n_masked": 5001,
+              "median": 795,
+              "q25": 425,
+              "q75": 1390
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 6179,
+              "median": -373,
+              "q25": -975,
+              "q75": 160
+            },
+            "map_mmhg": {
+              "n_masked": 7744,
+              "median": 78.1,
+              "q25": 70.4,
+              "q75": 87.5
+            }
+          },
+          {
+            "window_idx": 2,
+            "window_label": "24-36h",
+            "scr_mg_dl": {
+              "n_masked": 3984,
+              "median": 1.25,
+              "q25": 0.9,
+              "q75": 1.81
+            },
+            "urine_output_ml": {
+              "n_masked": 4675,
+              "median": 750,
+              "q25": 411,
+              "q75": 1350
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 5841,
+              "median": -372,
+              "q25": -910,
+              "q75": 110
+            },
+            "map_mmhg": {
+              "n_masked": 7544,
+              "median": 78.4,
+              "q25": 70.7,
+              "q75": 88
+            }
+          },
+          {
+            "window_idx": 3,
+            "window_label": "36-48h",
+            "scr_mg_dl": {
+              "n_masked": 3089,
+              "median": 1.24,
+              "q25": 0.88,
+              "q75": 1.8
+            },
+            "urine_output_ml": {
+              "n_masked": 3835,
+              "median": 760,
+              "q25": 400,
+              "q75": 1325
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 4821,
+              "median": -372,
+              "q25": -950,
+              "q75": 102
+            },
+            "map_mmhg": {
+              "n_masked": 6291,
+              "median": 79.2,
+              "q25": 71.5,
+              "q75": 89.1
+            }
+          },
+          {
+            "window_idx": 4,
+            "window_label": "48-60h",
+            "scr_mg_dl": {
+              "n_masked": 2635,
+              "median": 1.21,
+              "q25": 0.87,
+              "q75": 1.77
+            },
+            "urine_output_ml": {
+              "n_masked": 2968,
+              "median": 775,
+              "q25": 426,
+              "q75": 1365
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 3790,
+              "median": -380,
+              "q25": -975,
+              "q75": 100
+            },
+            "map_mmhg": {
+              "n_masked": 5032,
+              "median": 79.2,
+              "q25": 71.2,
+              "q75": 88.8
+            }
+          },
+          {
+            "window_idx": 5,
+            "window_label": "60-72h",
+            "scr_mg_dl": {
+              "n_masked": 1982,
+              "median": 1.19,
+              "q25": 0.84,
+              "q75": 1.76
+            },
+            "urine_output_ml": {
+              "n_masked": 2413,
+              "median": 770,
+              "q25": 410,
+              "q75": 1375
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 3104,
+              "median": -366,
+              "q25": -950,
+              "q75": 68
+            },
+            "map_mmhg": {
+              "n_masked": 4170,
+              "median": 79.6,
+              "q25": 71.6,
+              "q75": 89.4
+            }
+          }
+        ],
+        "Class_2": [
+          {
+            "window_idx": 0,
+            "window_label": "0-12h",
+            "scr_mg_dl": {
+              "n_masked": 461,
+              "median": 2.29,
+              "q25": 1.56,
+              "q75": 3.24
+            },
+            "urine_output_ml": {
+              "n_masked": 320,
+              "median": 535,
+              "q25": 274,
+              "q75": 1006
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 430,
+              "median": -44,
+              "q25": -594,
+              "q75": 699
+            },
+            "map_mmhg": {
+              "n_masked": 550,
+              "median": 72.8,
+              "q25": 66,
+              "q75": 80.2
+            }
+          },
+          {
+            "window_idx": 1,
+            "window_label": "12-24h",
+            "scr_mg_dl": {
+              "n_masked": 357,
+              "median": 1.92,
+              "q25": 1.4,
+              "q75": 2.89
+            },
+            "urine_output_ml": {
+              "n_masked": 311,
+              "median": 850,
+              "q25": 362,
+              "q75": 1452
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 406,
+              "median": -324,
+              "q25": -1076,
+              "q75": 328
+            },
+            "map_mmhg": {
+              "n_masked": 530,
+              "median": 74.3,
+              "q25": 68.1,
+              "q75": 80.8
+            }
+          },
+          {
+            "window_idx": 2,
+            "window_label": "24-36h",
+            "scr_mg_dl": {
+              "n_masked": 341,
+              "median": 1.45,
+              "q25": 1.03,
+              "q75": 2.1
+            },
+            "urine_output_ml": {
+              "n_masked": 296,
+              "median": 922,
+              "q25": 530,
+              "q75": 1550
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 392,
+              "median": -470,
+              "q25": -1156,
+              "q75": 239
+            },
+            "map_mmhg": {
+              "n_masked": 519,
+              "median": 76.3,
+              "q25": 69.7,
+              "q75": 84.2
+            }
+          },
+          {
+            "window_idx": 3,
+            "window_label": "36-48h",
+            "scr_mg_dl": {
+              "n_masked": 273,
+              "median": 1.2,
+              "q25": 0.91,
+              "q75": 1.8
+            },
+            "urine_output_ml": {
+              "n_masked": 276,
+              "median": 840,
+              "q25": 492,
+              "q75": 1470
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 373,
+              "median": -350,
+              "q25": -1027,
+              "q75": 280
+            },
+            "map_mmhg": {
+              "n_masked": 498,
+              "median": 78.6,
+              "q25": 71.1,
+              "q75": 86.2
+            }
+          },
+          {
+            "window_idx": 4,
+            "window_label": "48-60h",
+            "scr_mg_dl": {
+              "n_masked": 263,
+              "median": 1.1,
+              "q25": 0.8,
+              "q75": 1.6
+            },
+            "urine_output_ml": {
+              "n_masked": 236,
+              "median": 800,
+              "q25": 500,
+              "q75": 1312
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 316,
+              "median": -300,
+              "q25": -986,
+              "q75": 172
+            },
+            "map_mmhg": {
+              "n_masked": 429,
+              "median": 78.3,
+              "q25": 71.7,
+              "q75": 88.2
+            }
+          },
+          {
+            "window_idx": 5,
+            "window_label": "60-72h",
+            "scr_mg_dl": {
+              "n_masked": 198,
+              "median": 1.03,
+              "q25": 0.8,
+              "q75": 1.41
+            },
+            "urine_output_ml": {
+              "n_masked": 207,
+              "median": 850,
+              "q25": 480,
+              "q75": 1448
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 274,
+              "median": -400,
+              "q25": -995,
+              "q75": 300
+            },
+            "map_mmhg": {
+              "n_masked": 375,
+              "median": 79.8,
+              "q25": 71.8,
+              "q75": 89.8
+            }
+          }
+        ],
+        "Class_3": [
+          {
+            "window_idx": 0,
+            "window_label": "0-12h",
+            "scr_mg_dl": {
+              "n_masked": 509,
+              "median": 1.36,
+              "q25": 0.99,
+              "q75": 1.9
+            },
+            "urine_output_ml": {
+              "n_masked": 394,
+              "median": 620,
+              "q25": 321,
+              "q75": 1240
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 508,
+              "median": -198,
+              "q25": -806,
+              "q75": 587
+            },
+            "map_mmhg": {
+              "n_masked": 625,
+              "median": 77.8,
+              "q25": 69.2,
+              "q75": 86.2
+            }
+          },
+          {
+            "window_idx": 1,
+            "window_label": "12-24h",
+            "scr_mg_dl": {
+              "n_masked": 414,
+              "median": 1.67,
+              "q25": 1.14,
+              "q75": 2.38
+            },
+            "urine_output_ml": {
+              "n_masked": 364,
+              "median": 402,
+              "q25": 188,
+              "q75": 925
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 490,
+              "median": -67,
+              "q25": -537,
+              "q75": 751
+            },
+            "map_mmhg": {
+              "n_masked": 623,
+              "median": 75.9,
+              "q25": 67.9,
+              "q75": 84.5
+            }
+          },
+          {
+            "window_idx": 2,
+            "window_label": "24-36h",
+            "scr_mg_dl": {
+              "n_masked": 419,
+              "median": 2,
+              "q25": 1.42,
+              "q75": 2.9
+            },
+            "urine_output_ml": {
+              "n_masked": 362,
+              "median": 360,
+              "q25": 150,
+              "q75": 794
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 487,
+              "median": -15,
+              "q25": -452,
+              "q75": 741
+            },
+            "map_mmhg": {
+              "n_masked": 611,
+              "median": 73.5,
+              "q25": 66.6,
+              "q75": 81.4
+            }
+          },
+          {
+            "window_idx": 3,
+            "window_label": "36-48h",
+            "scr_mg_dl": {
+              "n_masked": 365,
+              "median": 2.26,
+              "q25": 1.53,
+              "q75": 3.16
+            },
+            "urine_output_ml": {
+              "n_masked": 311,
+              "median": 350,
+              "q25": 128,
+              "q75": 730
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 436,
+              "median": 0,
+              "q25": -323,
+              "q75": 718
+            },
+            "map_mmhg": {
+              "n_masked": 575,
+              "median": 72.5,
+              "q25": 66.3,
+              "q75": 80.3
+            }
+          },
+          {
+            "window_idx": 4,
+            "window_label": "48-60h",
+            "scr_mg_dl": {
+              "n_masked": 328,
+              "median": 2.41,
+              "q25": 1.68,
+              "q75": 3.4
+            },
+            "urine_output_ml": {
+              "n_masked": 284,
+              "median": 370,
+              "q25": 162,
+              "q75": 729
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 384,
+              "median": -22,
+              "q25": -395,
+              "q75": 593
+            },
+            "map_mmhg": {
+              "n_masked": 500,
+              "median": 73.5,
+              "q25": 66.3,
+              "q75": 80.9
+            }
+          },
+          {
+            "window_idx": 5,
+            "window_label": "60-72h",
+            "scr_mg_dl": {
+              "n_masked": 264,
+              "median": 2.58,
+              "q25": 1.8,
+              "q75": 3.61
+            },
+            "urine_output_ml": {
+              "n_masked": 235,
+              "median": 425,
+              "q25": 200,
+              "q75": 912
+            },
+            "net_fluid_balance_ml": {
+              "n_masked": 324,
+              "median": -88,
+              "q25": -550,
+              "q75": 527
+            },
+            "map_mmhg": {
+              "n_masked": 446,
+              "median": 74.5,
+              "q25": 67.5,
+              "q75": 82.9
+            }
+          }
+        ]
+      }
+    },
+    "posterior_weighted_lm72_sensitivity": {
+      "mimic": {
+        "n_lm72_masked": 7781,
+        "hard_assignment": {
+          "acute_krt_28d_dual_comp": {
+            "n_masked": 7781,
+            "events_masked": 146,
+            "c3_crude_pct": 9.49,
+            "c1_crude_pct": 1.07,
+            "adj_sHR_c3_vs_c1": 6.539,
+            "ci_low": 4.621,
+            "ci_high": 9.252,
+            "p_value": 2.962e-26
+          },
+          "make28": {
+            "adj_RR_c3_vs_c1": 2.149,
+            "ci_low": 1.901,
+            "ci_high": 2.429,
+            "p_value": 2.245e-34
+          }
+        },
+        "posterior_weighted_soft_assignment": {
+          "acute_krt_28d_dual_comp": {
+            "adj_sHR_c3_vs_c1": 5.5,
+            "ci_low": 4.008,
+            "ci_high": 7.547,
+            "p_value": 4.605e-26
+          },
+          "make28": {
+            "adj_RR_c3_vs_c1": 1.953,
+            "ci_low": 1.755,
+            "ci_high": 2.173,
+            "p_value": 1.264e-34
+          }
+        }
+      },
+      "eicu": {
+        "n_lm72_masked": 7616,
+        "hard_assignment": {
+          "acute_krt_28d_dual_comp": {
+            "n_masked": 7616,
+            "events_masked": 109,
+            "c3_crude_pct": 7.94,
+            "c1_crude_pct": 0.9,
+            "adj_sHR_c3_vs_c1": 6.386,
+            "ci_low": 4.149,
+            "ci_high": 9.829,
+            "p_value": 3.585e-17
+          },
+          "make28": {
+            "adj_RR_c3_vs_c1": 3.027,
+            "ci_low": 2.68,
+            "ci_high": 3.42,
+            "p_value": 5.892e-71
+          }
+        },
+        "posterior_weighted_soft_assignment": {
+          "acute_krt_28d_dual_comp": {
+            "adj_sHR_c3_vs_c1": 4.734,
+            "ci_low": 3.28,
+            "ci_high": 6.834,
+            "p_value": 1.023e-16
+          },
+          "make28": {
+            "adj_RR_c3_vs_c1": 2.357,
+            "ci_low": 2.131,
+            "ci_high": 2.606,
+            "p_value": 1.107e-62
+          }
+        }
+      }
+    }
+  },
+  "part2_eicu_real_intake_coverage": {
+    "n_hospitals_total": 191,
+    "hospital_patient_nonnull_intake_cov": {
+      "n_masked": 191,
+      "median": 100,
+      "q25": 91.8,
+      "q75": 100
+    },
+    "hospital_patient_positive_intake_cov": {
+      "n_masked": 191,
+      "median": 71.4,
+      "q25": 0,
+      "q75": 100
+    },
+    "hospital_window_nonnull_intake_cov": {
+      "n_masked": 191,
+      "median": 89.1,
+      "q25": 45.8,
+      "q75": 96.4
+    },
+    "hospitals_nonnull_cov_ge_80pct_masked": 157,
+    "hospitals_nonnull_cov_ge_50pct_masked": 177,
+    "hospitals_nonnull_cov_0pct_masked": 0,
+    "hospitals_positive_cov_ge_50pct_masked": 101,
+    "hospitals_positive_cov_0pct_masked": 55,
+    "stratified_ge50_vs_lt50_nonnull": {
+      "high_intake_hospitals": {
+        "n_patients_masked": 8528,
+        "class_pct": {
+          "Class_1": 86.76,
+          "Class_2": 6.4,
+          "Class_3": 6.84
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 7049,
+          "events_masked": 101,
+          "c3_crude_pct": 8.19,
+          "c1_crude_pct": 0.89,
+          "adj_sHR_c3_vs_c1": 6.639,
+          "ci_low": 4.227,
+          "ci_high": 10.425,
+          "p_value": 2.026e-16
+        }
+      },
+      "low_intake_hospitals": {
+        "n_patients_masked": 688,
+        "class_pct": {
+          "Class_1": 83.87,
+          "Class_2": 7.12,
+          "Class_3": 9.01
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 567,
+          "events_masked": "<10",
+          "c3_crude_pct": 5.77,
+          "c1_crude_pct": 1.05,
+          "adj_sHR_c3_vs_c1": 5.966,
+          "ci_low": 1.024,
+          "ci_high": 34.741,
+          "p_value": 0.047
+        }
+      }
+    }
+  },
+  "part3_marker_ablation_4_vs_3_vs_2": {
+    "model_4marker_primary": {
+      "model": "4-marker (SCr + UO + NetFB + MAP)",
+      "mimic": {
+        "n_evaluated_masked": 8612,
+        "fit_quality": {
+          "n_masked": 8612,
+          "relative_entropy": 0.8327,
+          "min_avepp": 0.8887,
+          "class_pct": {
+            "Class_1": 83.62,
+            "Class_2": 6.11,
+            "Class_3": 10.28
+          }
+        },
+        "agreement_vs_4marker": {
+          "n_compared_masked": 8612,
+          "overall_agreement_pct": 100,
+          "unweighted_kappa": 1,
+          "quadratic_weighted_kappa": 1,
+          "per_class": {
+            "Class_1": {
+              "recall": 1,
+              "precision": 1,
+              "jaccard": 1
+            },
+            "Class_2": {
+              "recall": 1,
+              "precision": 1,
+              "jaccard": 1
+            },
+            "Class_3": {
+              "recall": 1,
+              "precision": 1,
+              "jaccard": 1
+            }
+          },
+          "transition_matrix_3x3_masked": {
+            "Ref_C1": {
+              "Alt_C1": 7201,
+              "Alt_C2": 0,
+              "Alt_C3": 0
+            },
+            "Ref_C2": {
+              "Alt_C1": 0,
+              "Alt_C2": 526,
+              "Alt_C3": 0
+            },
+            "Ref_C3": {
+              "Alt_C1": 0,
+              "Alt_C2": 0,
+              "Alt_C3": 885
+            }
+          }
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 7781,
+          "events_masked": 146,
+          "c3_crude_pct": 9.49,
+          "c1_crude_pct": 1.07,
+          "adj_sHR_c3_vs_c1": 6.539,
+          "ci_low": 4.621,
+          "ci_high": 9.252,
+          "p_value": 2.962e-26
+        }
+      },
+      "eicu_frozen": {
+        "n_evaluated_masked": 9216,
+        "fit_quality": {
+          "n_masked": 9216,
+          "relative_entropy": 0.7727,
+          "min_avepp": 0.8742,
+          "class_pct": {
+            "Class_1": 86.55,
+            "Class_2": 6.46,
+            "Class_3": 7
+          }
+        },
+        "agreement_vs_4marker": {
+          "n_compared_masked": 9216,
+          "overall_agreement_pct": 100,
+          "unweighted_kappa": 1,
+          "quadratic_weighted_kappa": 1,
+          "per_class": {
+            "Class_1": {
+              "recall": 1,
+              "precision": 1,
+              "jaccard": 1
+            },
+            "Class_2": {
+              "recall": 1,
+              "precision": 1,
+              "jaccard": 1
+            },
+            "Class_3": {
+              "recall": 1,
+              "precision": 1,
+              "jaccard": 1
+            }
+          },
+          "transition_matrix_3x3_masked": {
+            "Ref_C1": {
+              "Alt_C1": 7976,
+              "Alt_C2": 0,
+              "Alt_C3": 0
+            },
+            "Ref_C2": {
+              "Alt_C1": 0,
+              "Alt_C2": 595,
+              "Alt_C3": 0
+            },
+            "Ref_C3": {
+              "Alt_C1": 0,
+              "Alt_C2": 0,
+              "Alt_C3": 645
+            }
+          }
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 7616,
+          "events_masked": 109,
+          "c3_crude_pct": 7.94,
+          "c1_crude_pct": 0.9,
+          "adj_sHR_c3_vs_c1": 6.386,
+          "ci_low": 4.149,
+          "ci_high": 9.829,
+          "p_value": 3.585e-17
+        },
+        "early_48h_external_auroc_for_class3": 0.9211,
+        "early_48h_eval_n_masked": 9216
+      }
+    },
+    "model_3marker_no_fb": {
+      "model": "3-marker (SCr + UO + MAP, no NetFB)",
+      "mimic": {
+        "n_evaluated_masked": 8612,
+        "fit_quality": {
+          "n_masked": 8612,
+          "relative_entropy": 0.8326,
+          "min_avepp": 0.893,
+          "class_pct": {
+            "Class_1": 83.65,
+            "Class_2": 6.04,
+            "Class_3": 10.31
+          }
+        },
+        "agreement_vs_4marker": {
+          "n_compared_masked": 8612,
+          "overall_agreement_pct": 99.83,
+          "unweighted_kappa": 0.9939,
+          "quadratic_weighted_kappa": 0.9948,
+          "per_class": {
+            "Class_1": {
+              "recall": 0.9992,
+              "precision": 0.9988,
+              "jaccard": 0.9979
+            },
+            "Class_2": {
+              "recall": 0.9867,
+              "precision": 0.9981,
+              "jaccard": 0.9848
+            },
+            "Class_3": {
+              "recall": 0.9977,
+              "precision": 0.9944,
+              "jaccard": 0.9921
+            }
+          },
+          "transition_matrix_3x3_masked": {
+            "Ref_C1": {
+              "Alt_C1": 7195,
+              "Alt_C2": "<10",
+              "Alt_C3": "<10"
+            },
+            "Ref_C2": {
+              "Alt_C1": "<10",
+              "Alt_C2": 519,
+              "Alt_C3": 0
+            },
+            "Ref_C3": {
+              "Alt_C1": "<10",
+              "Alt_C2": 0,
+              "Alt_C3": 883
+            }
+          }
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 7781,
+          "events_masked": 146,
+          "c3_crude_pct": 9.45,
+          "c1_crude_pct": 1.07,
+          "adj_sHR_c3_vs_c1": 6.536,
+          "ci_low": 4.62,
+          "ci_high": 9.247,
+          "p_value": 2.762e-26
+        }
+      },
+      "eicu_frozen": {
+        "n_evaluated_masked": 9214,
+        "fit_quality": {
+          "n_masked": 9214,
+          "relative_entropy": 0.7723,
+          "min_avepp": 0.8742,
+          "class_pct": {
+            "Class_1": 86.57,
+            "Class_2": 6.44,
+            "Class_3": 6.99
+          }
+        },
+        "agreement_vs_4marker": {
+          "n_compared_masked": 9214,
+          "overall_agreement_pct": 99.84,
+          "unweighted_kappa": 0.9933,
+          "quadratic_weighted_kappa": 0.9925,
+          "per_class": {
+            "Class_1": {
+              "recall": 0.9992,
+              "precision": 0.9989,
+              "jaccard": 0.9981
+            },
+            "Class_2": {
+              "recall": 0.9933,
+              "precision": 0.9966,
+              "jaccard": 0.9899
+            },
+            "Class_3": {
+              "recall": 0.9922,
+              "precision": 0.9938,
+              "jaccard": 0.9861
+            }
+          },
+          "transition_matrix_3x3_masked": {
+            "Ref_C1": {
+              "Alt_C1": 7968,
+              "Alt_C2": "<10",
+              "Alt_C3": "<10"
+            },
+            "Ref_C2": {
+              "Alt_C1": "<10",
+              "Alt_C2": 591,
+              "Alt_C3": 0
+            },
+            "Ref_C3": {
+              "Alt_C1": "<10",
+              "Alt_C2": 0,
+              "Alt_C3": 640
+            }
+          }
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 7615,
+          "events_masked": 109,
+          "c3_crude_pct": 7.77,
+          "c1_crude_pct": 0.92,
+          "adj_sHR_c3_vs_c1": 6.155,
+          "ci_low": 3.997,
+          "ci_high": 9.478,
+          "p_value": 1.58e-16
+        },
+        "early_48h_external_auroc_for_class3": 0.921,
+        "early_48h_eval_n_masked": 9214
+      }
+    },
+    "model_2marker_scr_uo": {
+      "model": "2-marker (SCr + UO only)",
+      "mimic": {
+        "n_evaluated_masked": 8611,
+        "fit_quality": {
+          "n_masked": 8611,
+          "relative_entropy": 0.8343,
+          "min_avepp": 0.8949,
+          "class_pct": {
+            "Class_1": 83.79,
+            "Class_2": 5.95,
+            "Class_3": 10.27
+          }
+        },
+        "agreement_vs_4marker": {
+          "n_compared_masked": 8611,
+          "overall_agreement_pct": 99.57,
+          "unweighted_kappa": 0.9849,
+          "quadratic_weighted_kappa": 0.9855,
+          "per_class": {
+            "Class_1": {
+              "recall": 0.9985,
+              "precision": 0.9964,
+              "jaccard": 0.9949
+            },
+            "Class_2": {
+              "recall": 0.9715,
+              "precision": 0.998,
+              "jaccard": 0.9696
+            },
+            "Class_3": {
+              "recall": 0.9876,
+              "precision": 0.9887,
+              "jaccard": 0.9765
+            }
+          },
+          "transition_matrix_3x3_masked": {
+            "Ref_C1": {
+              "Alt_C1": 7189,
+              "Alt_C2": "<10",
+              "Alt_C3": 10
+            },
+            "Ref_C2": {
+              "Alt_C1": 15,
+              "Alt_C2": 511,
+              "Alt_C3": 0
+            },
+            "Ref_C3": {
+              "Alt_C1": 11,
+              "Alt_C2": 0,
+              "Alt_C3": 874
+            }
+          }
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 7780,
+          "events_masked": 146,
+          "c3_crude_pct": 9.47,
+          "c1_crude_pct": 1.07,
+          "adj_sHR_c3_vs_c1": 6.553,
+          "ci_low": 4.627,
+          "ci_high": 9.279,
+          "p_value": 3.293e-26
+        }
+      },
+      "eicu_frozen": {
+        "n_evaluated_masked": 9176,
+        "fit_quality": {
+          "n_masked": 9176,
+          "relative_entropy": 0.775,
+          "min_avepp": 0.876,
+          "class_pct": {
+            "Class_1": 86.79,
+            "Class_2": 6.29,
+            "Class_3": 6.92
+          }
+        },
+        "agreement_vs_4marker": {
+          "n_compared_masked": 9176,
+          "overall_agreement_pct": 99.48,
+          "unweighted_kappa": 0.9782,
+          "quadratic_weighted_kappa": 0.9761,
+          "per_class": {
+            "Class_1": {
+              "recall": 0.9987,
+              "precision": 0.9952,
+              "jaccard": 0.994
+            },
+            "Class_2": {
+              "recall": 0.9681,
+              "precision": 0.9983,
+              "jaccard": 0.9664
+            },
+            "Class_3": {
+              "recall": 0.9705,
+              "precision": 0.9858,
+              "jaccard": 0.9572
+            }
+          },
+          "transition_matrix_3x3_masked": {
+            "Ref_C1": {
+              "Alt_C1": 7926,
+              "Alt_C2": "<10",
+              "Alt_C3": "<10"
+            },
+            "Ref_C2": {
+              "Alt_C1": 19,
+              "Alt_C2": 576,
+              "Alt_C3": 0
+            },
+            "Ref_C3": {
+              "Alt_C1": 19,
+              "Alt_C2": 0,
+              "Alt_C3": 626
+            }
+          }
+        },
+        "lm72_acute_krt_28d": {
+          "n_masked": 7585,
+          "events_masked": 109,
+          "c3_crude_pct": 8.08,
+          "c1_crude_pct": 0.91,
+          "adj_sHR_c3_vs_c1": 6.551,
+          "ci_low": 4.256,
+          "ci_high": 10.084,
+          "p_value": 1.321e-17
+        },
+        "early_48h_external_auroc_for_class3": 0.9243,
+        "early_48h_eval_n_masked": 9176
+      }
+    }
+  },
+  "frozen_ablation_models_saved": "models/frozen/real/audit_04_ablation_models.rds"
+}

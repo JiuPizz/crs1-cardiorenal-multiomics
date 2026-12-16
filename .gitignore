@@ -4,7 +4,7 @@
 !.env.example
 !.env.mock
 
-# Real Clinical Databases (PhysioNet DUA Strict Exclusion)
+# Real Clinical Databases & Private Hospital Data (PhysioNet DUA / IRB Strict Exclusion)
 mimic-iv-3.1/
 eicu数据库/
 data/raw/
@@ -12,10 +12,14 @@ data/interim/
 data/processed/
 data/omics_raw/
 data/omics_processed/
+data/private_csicu/
+private_hospital_data/
+*CSICU_300*
+*CSICU_300_CRS1_Dataset*
 *.duckdb
 *.duckdb.wal
 
-# Block Patient-Level & Large Omics Flat/Columnar/Binary Exports by Default
+# Block Patient-Level, Unmasked & Binary Model Exports by Default
 *.csv
 *.csv.gz
 *.tsv
@@ -29,16 +33,46 @@ data/omics_processed/
 *.rds
 *.rda
 *.RData
+models/frozen/
+models/frozen/**/*.rds
 
-# Allow Synthetic Mock Data & Sanitized Aggregate/Omics Inventory Tables Only
+# Block Unmasked Outputs & Local Submission Drafts / Packages
+results/**/real_unmasked/
+results/csicu_external_validation/
+results/csicu_external_validation/tmp_*
+results/audit_round1/audit_03_csicu_expansion.json
+results/audit_round1/audit_03_privacy_audit.json
+results/audit_round2/audit_06_csicu_round2.json
+results/audit_round2/audit_06_privacy_audit.json
+Manuscript_Tables_and_Figures/
+NC_Submission_Package/
+NC_Final_Upload_Bundle/
+npjDM_Submission_Package/
+submission_*/
+投稿/
+logs/
+Rplots.pdf
+
+# Allow Synthetic Mock Data & DUA/IRB-Masked Sanitized Aggregate Outputs Only
 !data/mock/
 !data/mock/**
 !outputs/aggregates/*.csv
+!outputs/aggregates/*.json
 !outputs/aggregates/tte/*.csv
 !outputs/omics/*.json
 !outputs/omics/*.csv
 !outputs/omics/mr/*.json
 !outputs/omics/mr/*.csv
+!results/csicu_external_validation/real_masked/
+!results/csicu_external_validation/real_masked/**
+!results/audit_round1/audit_01_krt_summary.json
+!results/audit_round1/audit_02_48h_fair_eval.json
+!results/audit_round1/csicu_masked/
+!results/audit_round1/csicu_masked/**
+!results/audit_round2/audit_04_class2_and_ablation.json
+!results/audit_round2/audit_05_centers_and_subgroups.json
+!results/audit_round2/csicu_masked/
+!results/audit_round2/csicu_masked/**
 
 # Python / R / OS Artifacts
 .venv/
@@ -56,8 +90,3 @@ __pycache__/
 .Rproj.user/
 .Rhistory
 .DS_Store
-
-# Generated Publication Submission Package (Local Export)
-Manuscript_Tables_and_Figures/
-NC_Submission_Package/
-NC_Final_Upload_Bundle/

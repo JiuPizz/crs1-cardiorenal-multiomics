@@ -1,0 +1,36 @@
+{
+  "report_version": "1.0.0",
+  "audited_at_utc": "2026-12-16T12:46:33Z",
+  "execution_mode": "real",
+  "r_layer_success": true,
+  "overall_status": "PASS",
+  "mask_small_cells_requested": true,
+  "small_cell_threshold": 10,
+  "n_files_audited": 1,
+  "patient_id_value_scan": {
+    "n_ids_scanned": 300,
+    "n_ids_skipped_short_numeric": 0
+  },
+  "checks_performed": [
+    "allowed file types only (CSV/JSON/PDF/PNG)",
+    "no patient identifier tokens in any text output",
+    "no raw clinical timestamps / datetime strings",
+    "no identifier or extrema (min/max/range) column or key names",
+    "no protected input path string in any output (incl. figure bytes)",
+    "small-cell (1-9) count scan",
+    "secure temporary patient-level hand-off directory deleted"
+  ],
+  "violations": [],
+  "warnings": [],
+  "small_cell_locations_file_and_field": [],
+  "files": [
+    {
+      "file": "audit_03_csicu_expansion.json",
+      "bytes": 13436,
+      "sha256": "5b5b044e2da4a51ce957897c9eb8fd37805ad45a1c067653dacaa01780f0726b",
+      "checks": [
+        "PASS"
+      ]
+    }
+  ]
+}

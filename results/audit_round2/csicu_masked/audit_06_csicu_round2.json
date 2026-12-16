@@ -1,0 +1,678 @@
+{
+  "audit_id": "audit_06_csicu_round2",
+  "generated_at_utc": "2026-12-16T12:46:38Z",
+  "execution_mode": "real",
+  "methodology_note": {
+    "cpb_source_column": "cpb_minutes (from preprocess.py standardized cohort table)",
+    "ablation_models_policy": "Strict mode-matched load of Audit 4 frozen 3-marker & 2-marker RDS; silent fallback forbidden.",
+    "endpoint_48h": "post_48h_new_crrt truncated at 28d (<=672h; tau=624.0h from 48h landmark); death or alive discharge prior to CRRT coded as competing event (status=2L).",
+    "benchmark_9var_features": "age_10, male, ckd, sofa48, kdigo48, log_scr48_last, delta_scr48, log1p_uo48, asinh_fb48",
+    "strategies_a_b_c_model": "Frozen MIMIC cmprsk::crr coefficients + Breslow H0(624h) via prepare_48h_landmark_features() (identical to Audit 2, Audit 3 & Audit 5).",
+    "uno_cindex_function": "calc_uno_fg_ipcw_cindex(time, status, lp, tau=624.0) from src/r/03b_incremental_value_and_bridge.R",
+    "harrell_cindex_function": "calc_harrell_cindex(time, status, lp) from src/r/03b_incremental_value_and_bridge.R (higher risk = higher C-index, aligned with Uno C)"
+  },
+  "privacy_guard": {
+    "individual_rows_exported": false,
+    "extrema_excluded": true,
+    "mask_small_cells": true,
+    "continuous_cell_floor": 10
+  },
+  "analysis_cohort_n_masked": "288",
+  "part1_pre_crrt_pure_renal_and_cpb": {
+    "pre_crrt_censored_0_72h_trajectories": {
+      "Class_1": [
+        {
+          "window_idx": 0,
+          "window_label": "0-12h",
+          "n_obs_rows_masked": "220",
+          "scr_mg_dl": "1.38 [1.24, 1.57]",
+          "urine_ml_12h": "950 [820, 1128]",
+          "net_fb_ml_12h": "740 [500, 1000]",
+          "map_mmhg": "77.0 [73.5, 81.8]"
+        },
+        {
+          "window_idx": 1,
+          "window_label": "12-24h",
+          "n_obs_rows_masked": "220",
+          "scr_mg_dl": "1.43 [1.30, 1.60]",
+          "urine_ml_12h": "950 [800, 1128]",
+          "net_fb_ml_12h": "380 [110, 645]",
+          "map_mmhg": "76.2 [73.0, 80.1]"
+        },
+        {
+          "window_idx": 2,
+          "window_label": "24-36h",
+          "n_obs_rows_masked": "218",
+          "scr_mg_dl": "1.43 [1.27, 1.60]",
+          "urine_ml_12h": "950 [770, 1150]",
+          "net_fb_ml_12h": "20 [-180, 292]",
+          "map_mmhg": "76.9 [73.0, 80.8]"
+        },
+        {
+          "window_idx": 3,
+          "window_label": "36-48h",
+          "n_obs_rows_masked": "217",
+          "scr_mg_dl": "1.46 [1.29, 1.64]",
+          "urine_ml_12h": "1000 [828, 1150]",
+          "net_fb_ml_12h": "-10 [-265, 282]",
+          "map_mmhg": "77.4 [73.9, 82.0]"
+        },
+        {
+          "window_idx": 4,
+          "window_label": "48-60h",
+          "n_obs_rows_masked": "216",
+          "scr_mg_dl": "1.43 [1.26, 1.60]",
+          "urine_ml_12h": "980 [810, 1160]",
+          "net_fb_ml_12h": "-95 [-350, 120]",
+          "map_mmhg": "76.7 [73.3, 81.1]"
+        },
+        {
+          "window_idx": 5,
+          "window_label": "60-72h",
+          "n_obs_rows_masked": "215",
+          "scr_mg_dl": "1.45 [1.24, 1.62]",
+          "urine_ml_12h": "950 [790, 1130]",
+          "net_fb_ml_12h": "10 [-268, 290]",
+          "map_mmhg": "77.6 [73.0, 81.9]"
+        }
+      ],
+      "Class_2": [
+        {
+          "window_idx": 0,
+          "window_label": "0-12h",
+          "n_obs_rows_masked": "22",
+          "scr_mg_dl": "2.70 [2.25, 3.14]",
+          "urine_ml_12h": "450 [370, 750]",
+          "net_fb_ml_12h": "1300 [1045, 1445]",
+          "map_mmhg": "79.1 [76.0, 84.0]"
+        },
+        {
+          "window_idx": 1,
+          "window_label": "12-24h",
+          "n_obs_rows_masked": "20",
+          "scr_mg_dl": "2.30 [1.94, 2.60]",
+          "urine_ml_12h": "960 [750, 1030]",
+          "net_fb_ml_12h": "690 [405, 1005]",
+          "map_mmhg": "77.6 [76.0, 82.2]"
+        },
+        {
+          "window_idx": 2,
+          "window_label": "24-36h",
+          "n_obs_rows_masked": "19",
+          "scr_mg_dl": "1.86 [1.63, 2.08]",
+          "urine_ml_12h": "740 [640, 1000]",
+          "net_fb_ml_12h": "420 [165, 635]",
+          "map_mmhg": "80.1 [76.5, 81.9]"
+        },
+        {
+          "window_idx": 3,
+          "window_label": "36-48h",
+          "n_obs_rows_masked": "19",
+          "scr_mg_dl": "1.49 [1.35, 1.60]",
+          "urine_ml_12h": "950 [825, 1008]",
+          "net_fb_ml_12h": "325 [-128, 872]",
+          "map_mmhg": "77.3 [73.2, 79.9]"
+        },
+        {
+          "window_idx": 4,
+          "window_label": "48-60h",
+          "n_obs_rows_masked": "19",
+          "scr_mg_dl": "1.42 [1.26, 1.55]",
+          "urine_ml_12h": "990 [865, 1095]",
+          "net_fb_ml_12h": "235 [-230, 392]",
+          "map_mmhg": "77.0 [75.4, 79.0]"
+        },
+        {
+          "window_idx": 5,
+          "window_label": "60-72h",
+          "n_obs_rows_masked": "19",
+          "scr_mg_dl": "1.11 [1.00, 1.26]",
+          "urine_ml_12h": "1060 [880, 1200]",
+          "net_fb_ml_12h": "220 [15, 635]",
+          "map_mmhg": "78.8 [74.8, 82.6]"
+        }
+      ],
+      "Class_3": [
+        {
+          "window_idx": 0,
+          "window_label": "0-12h",
+          "n_obs_rows_masked": "46",
+          "scr_mg_dl": "1.39 [1.23, 1.58]",
+          "urine_ml_12h": "710 [570, 910]",
+          "net_fb_ml_12h": "1805 [1362, 2142]",
+          "map_mmhg": "75.1 [72.3, 78.6]"
+        },
+        {
+          "window_idx": 1,
+          "window_label": "12-24h",
+          "n_obs_rows_masked": "45",
+          "scr_mg_dl": "1.78 [1.52, 1.97]",
+          "urine_ml_12h": "535 [435, 695]",
+          "net_fb_ml_12h": "1320 [1060, 1800]",
+          "map_mmhg": "72.0 [69.2, 76.7]"
+        },
+        {
+          "window_idx": 2,
+          "window_label": "24-36h",
+          "n_obs_rows_masked": "45",
+          "scr_mg_dl": "2.14 [1.67, 2.36]",
+          "urine_ml_12h": "625 [508, 750]",
+          "net_fb_ml_12h": "725 [430, 962]",
+          "map_mmhg": "73.3 [69.5, 77.0]"
+        },
+        {
+          "window_idx": 3,
+          "window_label": "36-48h",
+          "n_obs_rows_masked": "45",
+          "scr_mg_dl": "2.52 [1.95, 2.77]",
+          "urine_ml_12h": "650 [560, 800]",
+          "net_fb_ml_12h": "720 [110, 1050]",
+          "map_mmhg": "73.0 [71.0, 77.6]"
+        },
+        {
+          "window_idx": 4,
+          "window_label": "48-60h",
+          "n_obs_rows_masked": "45",
+          "scr_mg_dl": "2.82 [2.33, 3.05]",
+          "urine_ml_12h": "725 [622, 878]",
+          "net_fb_ml_12h": "1070 [380, 1328]",
+          "map_mmhg": "72.0 [68.7, 75.1]"
+        },
+        {
+          "window_idx": 5,
+          "window_label": "60-72h",
+          "n_obs_rows_masked": "43",
+          "scr_mg_dl": "3.07 [2.59, 3.37]",
+          "urine_ml_12h": "750 [625, 880]",
+          "net_fb_ml_12h": "600 [200, 1120]",
+          "map_mmhg": "71.3 [69.0, 76.3]"
+        }
+      ]
+    },
+    "lm72_pure_renal_composite_excl_death": {
+      "lm72_n_masked": "266",
+      "by_class": {
+        "Class_1": "<10 (masked)",
+        "Class_2": "<10 (masked)",
+        "Class_3": "<10 (masked)"
+      },
+      "unadjusted_c3_vs_c1": {
+        "RR": 7.537,
+        "ci_low": 2.837,
+        "ci_high": 20.023,
+        "p_value": 0.0001
+      },
+      "parsimonious_adj_age_sofa_c3_vs_c1": {
+        "RR": 7.772,
+        "ci_low": 3.146,
+        "ci_high": 19.202,
+        "p_value": 8.855e-06
+      }
+    },
+    "baseline_overall_and_c3_vs_c1_pairwise": [
+      {
+        "variable": "CPB duration (min)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "209",
+          "Class_2": "20",
+          "Class_3": "43"
+        },
+        "Class_1": "119 [88, 153]",
+        "Class_2": "104 [81, 159]",
+        "Class_3": "129 [90, 148]",
+        "overall_kw_p": 0.9827,
+        "pairwise_c3_vs_c1_wilcox_p": 0.935
+      },
+      {
+        "variable": "Age (years)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "220",
+          "Class_2": "22",
+          "Class_3": "46"
+        },
+        "Class_1": "68 [59, 76]",
+        "Class_2": "68 [58, 78]",
+        "Class_3": "75 [65, 79]",
+        "overall_kw_p": 0.025,
+        "pairwise_c3_vs_c1_wilcox_p": 0.0091
+      },
+      {
+        "variable": "Male sex",
+        "Class_1": "130 (59.1%)",
+        "Class_2": "13 (59.1%)",
+        "Class_3": "23 (50.0%)",
+        "overall_fisher_p": 0.5622,
+        "pairwise_c3_vs_c1_fisher_p": 0.3251
+      },
+      {
+        "variable": "Baseline CKD stage 3-4",
+        "Class_1": "50 (22.7%)",
+        "Class_2": "<10 (masked)",
+        "Class_3": "16 (34.8%)",
+        "overall_fisher_p": 0.1829,
+        "pairwise_c3_vs_c1_fisher_p": 0.0933
+      },
+      {
+        "variable": "Cardiogenic shock or LCOS",
+        "Class_1": "151 (68.6%)",
+        "Class_2": "19 (86.4%)",
+        "Class_3": "32 (69.6%)",
+        "overall_fisher_p": 0.2259,
+        "pairwise_c3_vs_c1_fisher_p": 1
+      },
+      {
+        "variable": "Baseline SCr (mg/dL)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "216",
+          "Class_2": "22",
+          "Class_3": "46"
+        },
+        "Class_1": "1.11 [1.00, 1.22]",
+        "Class_2": "2.08 [1.68, 2.32]",
+        "Class_3": "1.19 [1.10, 1.31]",
+        "overall_kw_p": 2.686e-11,
+        "pairwise_c3_vs_c1_wilcox_p": 0.0142
+      },
+      {
+        "variable": "Baseline LVEF (%)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "181",
+          "Class_2": "21",
+          "Class_3": "43"
+        },
+        "Class_1": "48 [41, 54]",
+        "Class_2": "45 [35, 50]",
+        "Class_3": "35 [30, 43]",
+        "overall_kw_p": 3.173e-09,
+        "pairwise_c3_vs_c1_wilcox_p": 8.366e-10
+      },
+      {
+        "variable": "Baseline NT-proBNP (pg/mL)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "149",
+          "Class_2": "15",
+          "Class_3": "31"
+        },
+        "Class_1": "3270 [2130, 5210]",
+        "Class_2": "4510 [3190, 11535]",
+        "Class_3": "5180 [4235, 10850]",
+        "overall_kw_p": 0.0001,
+        "pairwise_c3_vs_c1_wilcox_p": 0.0002
+      },
+      {
+        "variable": "Non-renal SOFA",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "202",
+          "Class_2": "19",
+          "Class_3": "44"
+        },
+        "Class_1": "5 [3, 6]",
+        "Class_2": "5 [4, 7]",
+        "Class_3": "7 [5, 9]",
+        "overall_kw_p": 7.111e-07,
+        "pairwise_c3_vs_c1_wilcox_p": 2.839e-07
+      },
+      {
+        "variable": "Baseline lactate (mmol/L)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "194",
+          "Class_2": "17",
+          "Class_3": "42"
+        },
+        "Class_1": "1.9 [1.4, 3.0]",
+        "Class_2": "3.4 [1.9, 4.0]",
+        "Class_3": "3.3 [2.5, 4.6]",
+        "overall_kw_p": 8.114e-07,
+        "pairwise_c3_vs_c1_wilcox_p": 4.087e-07
+      },
+      {
+        "variable": "0-72h median CVP (mmHg)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "218",
+          "Class_2": "22",
+          "Class_3": "46"
+        },
+        "Class_1": "10.9 [9.8, 12.3]",
+        "Class_2": "11.6 [11.1, 12.6]",
+        "Class_3": "13.9 [12.7, 15.5]",
+        "overall_kw_p": 6.274e-14,
+        "pairwise_c3_vs_c1_wilcox_p": 2.214e-14
+      },
+      {
+        "variable": "0-72h median RPP (mmHg)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "218",
+          "Class_2": "22",
+          "Class_3": "46"
+        },
+        "Class_1": "66.5 [63.3, 69.5]",
+        "Class_2": "66.8 [62.8, 68.5]",
+        "Class_3": "58.8 [56.0, 62.4]",
+        "overall_kw_p": 4.75e-13,
+        "pairwise_c3_vs_c1_wilcox_p": 6.962e-14
+      },
+      {
+        "variable": "Peak VIS 0-72h",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "220",
+          "Class_2": "22",
+          "Class_3": "46"
+        },
+        "Class_1": "4.0 [3.0, 5.4]",
+        "Class_2": "15.4 [12.9, 21.5]",
+        "Class_3": "42.7 [32.2, 52.0]",
+        "overall_kw_p": 1.849e-23,
+        "pairwise_c3_vs_c1_wilcox_p": 4.364e-19
+      },
+      {
+        "variable": "0-72h net fluid balance (mL)",
+        "n_nonmissing_by_class_masked": {
+          "Class_1": "220",
+          "Class_2": "22",
+          "Class_3": "46"
+        },
+        "Class_1": "920 [265, 1620]",
+        "Class_2": "2625 [1445, 3642]",
+        "Class_3": "5485 [3192, 7235]",
+        "overall_kw_p": 9.281e-20,
+        "pairwise_c3_vs_c1_wilcox_p": 1.275e-18
+      },
+      {
+        "variable": "IABP support",
+        "Class_1": "23 (10.5%)",
+        "Class_2": "<10 (masked)",
+        "Class_3": "12 (26.1%)",
+        "overall_fisher_p": 0.0015,
+        "pairwise_c3_vs_c1_fisher_p": 0.0077
+      },
+      {
+        "variable": "VA-ECMO support",
+        "Class_1": "<10 (masked)",
+        "Class_2": "<10 (masked)",
+        "Class_3": "<10 (masked)",
+        "overall_fisher_p": 0.0015,
+        "pairwise_c3_vs_c1_fisher_p": 0.0046
+      }
+    ]
+  },
+  "part2_ablation_posterior_weight_and_etiology": {
+    "marker_ablation_frozen_transfer": {
+      "primary_4marker": {
+        "fit_quality": {
+          "relative_entropy": 0.9034,
+          "min_avepp": 0.95,
+          "class_pct": {
+            "Class_1": 76.39,
+            "Class_2": 7.64,
+            "Class_3": 15.97
+          }
+        },
+        "lm72_crrt_death_comp": {
+          "pars_adj_sHR": 12.284,
+          "ci_low": 3.387,
+          "ci_high": 44.552,
+          "p_value": 0.0001
+        },
+        "lm72_crrt_dual_comp": {
+          "pars_adj_sHR": 12.284,
+          "ci_low": 3.387,
+          "ci_high": 44.552,
+          "p_value": 0.0001
+        }
+      },
+      "frozen_3marker_no_fb": {
+        "fit_quality": {
+          "relative_entropy": 0.9036,
+          "min_avepp": 0.9491,
+          "class_pct": {
+            "Class_1": 76.39,
+            "Class_2": 7.64,
+            "Class_3": 15.97
+          }
+        },
+        "agreement_vs_4marker": {
+          "overall_agreement_pct": 100,
+          "unweighted_kappa": 1,
+          "class3_recall": 1,
+          "class3_precision": 1,
+          "class3_jaccard": 1
+        },
+        "lm72_crrt_death_comp": {
+          "pars_adj_sHR": 12.284,
+          "ci_low": 3.387,
+          "ci_high": 44.552,
+          "p_value": 0.0001
+        },
+        "lm72_crrt_dual_comp": {
+          "pars_adj_sHR": 12.284,
+          "ci_low": 3.387,
+          "ci_high": 44.552,
+          "p_value": 0.0001
+        }
+      },
+      "frozen_2marker_scr_uo": {
+        "fit_quality": {
+          "relative_entropy": 0.9036,
+          "min_avepp": 0.9484,
+          "class_pct": {
+            "Class_1": 76.39,
+            "Class_2": 7.64,
+            "Class_3": 15.97
+          }
+        },
+        "agreement_vs_4marker": {
+          "overall_agreement_pct": 100,
+          "unweighted_kappa": 1,
+          "class3_recall": 1,
+          "class3_precision": 1,
+          "class3_jaccard": 1
+        },
+        "lm72_crrt_death_comp": {
+          "pars_adj_sHR": 12.284,
+          "ci_low": 3.387,
+          "ci_high": 44.552,
+          "p_value": 0.0001
+        },
+        "lm72_crrt_dual_comp": {
+          "pars_adj_sHR": 12.284,
+          "ci_low": 3.387,
+          "ci_high": 44.552,
+          "p_value": 0.0001
+        }
+      }
+    },
+    "lm72_posterior_weighted_parsimonious_sHR": {
+      "hard_assignment_death_comp": {
+        "pars_adj_sHR": 12.284,
+        "ci_low": 3.387,
+        "ci_high": 44.552,
+        "p_value": 0.0001
+      },
+      "soft_assignment_death_comp": {
+        "pars_adj_sHR": 9.994,
+        "ci_low": 2.9,
+        "ci_high": 34.447,
+        "p_value": 0.0003
+      },
+      "hard_assignment_dual_comp": {
+        "pars_adj_sHR": 12.284,
+        "ci_low": 3.387,
+        "ci_high": 44.552,
+        "p_value": 0.0001
+      },
+      "soft_assignment_dual_comp": {
+        "pars_adj_sHR": 9.994,
+        "ci_low": 2.9,
+        "ci_high": 34.447,
+        "p_value": 0.0003
+      }
+    },
+    "etiology_stratification_cs_lcos_vs_ahf": {
+      "cardiogenic_shock_or_lcos": {
+        "n_masked": "202",
+        "class_n_pct": {
+          "Class_1": "151 (74.8%)",
+          "Class_2": "19 (9.4%)",
+          "Class_3": "32 (15.8%)"
+        },
+        "post72h_crrt_overall": "<10 (masked)",
+        "death_28d": "33 (16.3%)",
+        "make28": "47 (23.3%)"
+      },
+      "non_shock_ahf": {
+        "n_masked": "86",
+        "class_n_pct": {
+          "Class_1": "69 (80.2%)",
+          "Class_2": "<10 (masked)",
+          "Class_3": "14 (16.3%)"
+        },
+        "post72h_crrt_overall": "<10 (masked)",
+        "death_28d": "13 (15.1%)",
+        "make28": "20 (23.3%)"
+      }
+    }
+  },
+  "part3_48h_fair_comparator_and_alert_workload": {
+    "n_lm48_masked": "278",
+    "strategy_a_kdigo_alone": {
+      "strategy": "a: 48h KDIGO stage alone (pure frozen Fine-Gray)",
+      "n_lm48_masked": "278",
+      "observed_crrt_masked": "13",
+      "expected_crrt_pure_frozen": 6.44,
+      "oe_ratio": 2.0179,
+      "brier_score": 0.0453,
+      "uno_ipcw_cindex": 0.6008,
+      "harrell_cindex": 0.594,
+      "workload_100_per1000": {
+        "alert_budget_per1000": 100,
+        "tp_per1000": 7.2,
+        "fp_per1000": 93.5,
+        "fn_per1000": 39.6,
+        "ppv_pct": 7.14,
+        "sensitivity_pct": 15.38,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      },
+      "workload_150_per1000": {
+        "alert_budget_per1000": 150,
+        "tp_per1000": 10.8,
+        "fp_per1000": 140.3,
+        "fn_per1000": 36,
+        "ppv_pct": 7.14,
+        "sensitivity_pct": 23.08,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      }
+    },
+    "strategy_b_9var_bench": {
+      "strategy": "b: 48h 9-variable benchmark (pure frozen Fine-Gray)",
+      "n_lm48_masked": "278",
+      "observed_crrt_masked": "13",
+      "expected_crrt_pure_frozen": 3.61,
+      "oe_ratio": 3.604,
+      "brier_score": 0.0446,
+      "uno_ipcw_cindex": 0.7715,
+      "harrell_cindex": 0.7666,
+      "workload_100_per1000": {
+        "alert_budget_per1000": 100,
+        "tp_per1000": 18,
+        "fp_per1000": 82.7,
+        "fn_per1000": 28.8,
+        "ppv_pct": 17.86,
+        "sensitivity_pct": 38.46,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      },
+      "workload_150_per1000": {
+        "alert_budget_per1000": 150,
+        "tp_per1000": 25.2,
+        "fp_per1000": 125.9,
+        "fn_per1000": 21.6,
+        "ppv_pct": 16.67,
+        "sensitivity_pct": 53.85,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      }
+    },
+    "strategy_c_9var_plus_c3": {
+      "strategy": "c: 9-variable + P(Class 3, 0-48h) (pure frozen Fine-Gray)",
+      "n_lm48_masked": "278",
+      "observed_crrt_masked": "13",
+      "expected_crrt_pure_frozen": 4.14,
+      "oe_ratio": 3.1366,
+      "brier_score": 0.0441,
+      "uno_ipcw_cindex": 0.8027,
+      "harrell_cindex": 0.7981,
+      "workload_100_per1000": {
+        "alert_budget_per1000": 100,
+        "tp_per1000": 18,
+        "fp_per1000": 82.7,
+        "fn_per1000": 28.8,
+        "ppv_pct": 17.86,
+        "sensitivity_pct": 38.46,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      },
+      "workload_150_per1000": {
+        "alert_budget_per1000": 150,
+        "tp_per1000": 25.2,
+        "fp_per1000": 125.9,
+        "fn_per1000": 21.6,
+        "ppv_pct": 16.67,
+        "sensitivity_pct": 53.85,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      }
+    },
+    "strategy_d1_direct_krt_logistic": {
+      "strategy": "d1: Same-input direct KRT Logistic (pure frozen)",
+      "n_lm48_masked": "278",
+      "observed_crrt_masked": "13",
+      "expected_crrt_pure_frozen": 5.67,
+      "oe_ratio": 2.2939,
+      "brier_score": 0.0436,
+      "uno_ipcw_cindex": 0.7567,
+      "harrell_cindex": 0.7497,
+      "workload_100_per1000": {
+        "alert_budget_per1000": 100,
+        "tp_per1000": 14.4,
+        "fp_per1000": 86.3,
+        "fn_per1000": 32.4,
+        "ppv_pct": 14.29,
+        "sensitivity_pct": 30.77,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      },
+      "workload_150_per1000": {
+        "alert_budget_per1000": 150,
+        "tp_per1000": 21.6,
+        "fp_per1000": 129.5,
+        "fn_per1000": 25.2,
+        "ppv_pct": 14.29,
+        "sensitivity_pct": 46.15,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      }
+    },
+    "strategy_d2_direct_krt_grf": {
+      "strategy": "d2: Same-input direct KRT GRF (pure frozen)",
+      "n_lm48_masked": "278",
+      "observed_crrt_masked": "13",
+      "expected_crrt_pure_frozen": 7.74,
+      "oe_ratio": 1.6805,
+      "brier_score": 0.0427,
+      "uno_ipcw_cindex": 0.7309,
+      "harrell_cindex": 0.724,
+      "workload_100_per1000": {
+        "alert_budget_per1000": 100,
+        "tp_per1000": 18,
+        "fp_per1000": 82.7,
+        "fn_per1000": 28.8,
+        "ppv_pct": 17.86,
+        "sensitivity_pct": 38.46,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      },
+      "workload_150_per1000": {
+        "alert_budget_per1000": 150,
+        "tp_per1000": 25.2,
+        "fp_per1000": 125.9,
+        "fn_per1000": 21.6,
+        "ppv_pct": 16.67,
+        "sensitivity_pct": 53.85,
+        "lead_time_hr_detected": "Suppressed (<10)"
+      }
+    }
+  }
+}

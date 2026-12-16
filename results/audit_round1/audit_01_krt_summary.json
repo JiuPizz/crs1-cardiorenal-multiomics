@@ -1,0 +1,438 @@
+{
+  "audit_id": "audit_01_krt_and_horizon",
+  "generated_at_utc": "2026-12-15T16:49:54Z",
+  "execution_mode": "real",
+  "privacy_guard": {
+    "individual_rows_exported": false,
+    "extrema_excluded": true,
+    "small_cell_threshold": 10
+  },
+  "mimic_iv": {
+    "n_cohort_with_traj_masked": 8612,
+    "modality_decomposition": {
+      "original_crrt_def_any_n_masked": 368,
+      "strict_crrt_only_codes_225802_225803_225809_n_masked": 325,
+      "definite_acute_krt_crrt_ihd_pd_n_masked": 368,
+      "ihd_225441_any_n_masked": 121,
+      "ihd_only_without_strict_crrt_n_masked": 43,
+      "pd_225805_any_n_masked": "<10",
+      "pd_only_without_strict_crrt_n_masked": 0,
+      "ultrafiltration_or_nonspecific_only_n_masked": 0,
+      "filter_change_225436_only_without_other_krt_n_masked": 0,
+      "onset_shift_hr_strict_crrt_minus_orig": {
+        "n_masked": 325,
+        "median": 0.0,
+        "q25": 0.0,
+        "q75": 0.0
+      },
+      "onset_shift_hr_acute_krt_minus_orig": {
+        "n_masked": 368,
+        "median": 0.0,
+        "q25": 0.0,
+        "q75": 0.0
+      }
+    },
+    "horizon_over_672h_and_make28": {
+      "beyond_672h_krt_counts": {
+        "original_crrt_def": {
+          "total_post48h_n_masked": 192,
+          "post48h_occurring_after_672h_n_masked": "<10",
+          "total_post72h_n_masked": 148,
+          "post72h_occurring_after_672h_n_masked": "<10"
+        },
+        "strict_crrt": {
+          "total_post48h_n_masked": 166,
+          "post48h_occurring_after_672h_n_masked": "<10",
+          "total_post72h_n_masked": 127,
+          "post72h_occurring_after_672h_n_masked": "<10"
+        },
+        "definite_acute_krt": {
+          "total_post48h_n_masked": 192,
+          "post48h_occurring_after_672h_n_masked": "<10",
+          "total_post72h_n_masked": 148,
+          "post72h_occurring_after_672h_n_masked": "<10"
+        }
+      },
+      "make28_components_overall": {
+        "n_cohort_masked": 8612,
+        "make28_orig_n_masked": 1641,
+        "make28_orig_pct": 19.05,
+        "make28_strict_krt_le_672h_n_masked": 1641,
+        "component_death_28d_n_masked": 1305,
+        "component_death_28d_share_of_make28_pct": 79.52,
+        "component_krt_any_hosp_n_masked": 368,
+        "component_krt_le_672h_n_masked": 366,
+        "component_krt_any_share_of_make28_pct": 22.43,
+        "component_persistent_scr_2x_n_masked": 503,
+        "component_persistent_scr_2x_share_of_make28_pct": 30.65,
+        "non_death_renal_only_make28_n_masked": 336
+      },
+      "make28_components_72h_landmark": {
+        "n_cohort_masked": 7781,
+        "make28_orig_n_masked": 1109,
+        "make28_orig_pct": 14.25,
+        "make28_strict_krt_le_672h_n_masked": 1109,
+        "component_death_28d_n_masked": 884,
+        "component_death_28d_share_of_make28_pct": 79.71,
+        "component_krt_any_hosp_n_masked": 148,
+        "component_krt_le_672h_n_masked": 146,
+        "component_krt_any_share_of_make28_pct": 13.35,
+        "component_persistent_scr_2x_n_masked": 403,
+        "component_persistent_scr_2x_share_of_make28_pct": 36.34,
+        "non_death_renal_only_make28_n_masked": 225
+      }
+    }
+  },
+  "eicu_crd": {
+    "n_cohort_with_traj_masked": 9216,
+    "modality_decomposition": {
+      "original_crrt_def_any_n_masked": 534,
+      "strict_crrt_explicit_cvvh_crrt_n_masked": 188,
+      "general_dialysis_in_treatment_n_masked": 343,
+      "definite_acute_krt_tx_crrt_or_dialysis_n_masked": 424,
+      "acute_krt_including_io_dialysistotal_n_masked": 534,
+      "ultrafiltration_only_n_masked": 0,
+      "io_dialysistotal_only_without_tx_string_n_masked": 110,
+      "ultrafiltration_or_nonspecific_io_only_total_n_masked": 110,
+      "filter_change_only_n_masked": 0,
+      "onset_shift_hr_strict_crrt_minus_orig": {
+        "n_masked": 188,
+        "median": 0.0,
+        "q25": 0.0,
+        "q75": 0.0
+      },
+      "onset_shift_hr_acute_krt_minus_orig": {
+        "n_masked": 424,
+        "median": 0.0,
+        "q25": 0.0,
+        "q75": 0.0
+      }
+    },
+    "horizon_over_672h_and_make28": {
+      "beyond_672h_krt_counts": {
+        "original_crrt_def": {
+          "total_post48h_n_masked": 213,
+          "post48h_occurring_after_672h_n_masked": "<10",
+          "total_post72h_n_masked": 147,
+          "post72h_occurring_after_672h_n_masked": "<10"
+        },
+        "strict_crrt": {
+          "total_post48h_n_masked": 89,
+          "post48h_occurring_after_672h_n_masked": "<10",
+          "total_post72h_n_masked": 61,
+          "post72h_occurring_after_672h_n_masked": "<10"
+        },
+        "definite_acute_krt": {
+          "total_post48h_n_masked": 163,
+          "post48h_occurring_after_672h_n_masked": "<10",
+          "total_post72h_n_masked": 113,
+          "post72h_occurring_after_672h_n_masked": "<10"
+        }
+      },
+      "make28_components_overall": {
+        "n_cohort_masked": 9216,
+        "make28_orig_n_masked": 1838,
+        "make28_orig_pct": 19.94,
+        "make28_strict_krt_le_672h_n_masked": 1836,
+        "component_death_28d_n_masked": 1351,
+        "component_death_28d_share_of_make28_pct": 73.5,
+        "component_krt_any_hosp_n_masked": 534,
+        "component_krt_le_672h_n_masked": 531,
+        "component_krt_any_share_of_make28_pct": 29.05,
+        "component_persistent_scr_2x_n_masked": 430,
+        "component_persistent_scr_2x_share_of_make28_pct": 23.39,
+        "non_death_renal_only_make28_n_masked": 487
+      },
+      "make28_components_72h_landmark": {
+        "n_cohort_masked": 7534,
+        "make28_orig_n_masked": 1081,
+        "make28_orig_pct": 14.35,
+        "make28_strict_krt_le_672h_n_masked": 1079,
+        "component_death_28d_n_masked": 864,
+        "component_death_28d_share_of_make28_pct": 79.93,
+        "component_krt_any_hosp_n_masked": 147,
+        "component_krt_le_672h_n_masked": 144,
+        "component_krt_any_share_of_make28_pct": 13.6,
+        "component_persistent_scr_2x_n_masked": 311,
+        "component_persistent_scr_2x_share_of_make28_pct": 28.77,
+        "non_death_renal_only_make28_n_masked": 217
+      }
+    }
+  },
+  "landmark_72h_purified_krt_fine_gray": {
+    "mimic": {
+      "original_crrt_28d": {
+        "database": "mimic",
+        "endpoint": "original_crrt_definition_capped_28d",
+        "n_excluded_died_or_disch_le_72h_masked": "642",
+        "n_excluded_early_krt_le_72h_masked": "189",
+        "n_landmark_72h_masked": "7781",
+        "crude_incidence_by_class": [
+          {
+            "traj_class": 1,
+            "n_masked": "6607",
+            "events_28d_masked": "71",
+            "crude_incidence_pct": 1.07
+          },
+          {
+            "traj_class": 3,
+            "n_masked": "738",
+            "events_28d_masked": "70",
+            "crude_incidence_pct": 9.49
+          }
+        ],
+        "fine_gray_death_competing_only": {
+          "censoring_spec": "death_competing_alive_discharge_censored",
+          "n_landmark_72h_masked": "7781",
+          "n_events_28d_masked": "146",
+          "n_competing_masked": "819",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 6.285,
+          "ci_lower95": 4.4499,
+          "ci_upper95": 8.8768,
+          "p_value": 0
+        },
+        "fine_gray_death_and_alive_discharge_competing": {
+          "censoring_spec": "death_and_alive_discharge_both_competing",
+          "n_landmark_72h_masked": "7781",
+          "n_events_28d_masked": "146",
+          "n_competing_masked": "7184",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 7.0984,
+          "ci_lower95": 5.0084,
+          "ci_upper95": 10.0607,
+          "p_value": 0
+        }
+      },
+      "strict_crrt_28d": {
+        "database": "mimic",
+        "endpoint": "strict_crrt_capped_28d",
+        "n_excluded_died_or_disch_le_72h_masked": "642",
+        "n_excluded_early_krt_le_72h_masked": "167",
+        "n_landmark_72h_masked": "7803",
+        "crude_incidence_by_class": [
+          {
+            "traj_class": 1,
+            "n_masked": "6618",
+            "events_28d_masked": "56",
+            "crude_incidence_pct": 0.85
+          },
+          {
+            "traj_class": 3,
+            "n_masked": "745",
+            "events_28d_masked": "64",
+            "crude_incidence_pct": 8.59
+          }
+        ],
+        "fine_gray_death_competing_only": {
+          "censoring_spec": "death_competing_alive_discharge_censored",
+          "n_landmark_72h_masked": "7803",
+          "n_events_28d_masked": "125",
+          "n_competing_masked": "828",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 7.0894,
+          "ci_lower95": 4.8412,
+          "ci_upper95": 10.3817,
+          "p_value": 0
+        },
+        "fine_gray_death_and_alive_discharge_competing": {
+          "censoring_spec": "death_and_alive_discharge_both_competing",
+          "n_landmark_72h_masked": "7803",
+          "n_events_28d_masked": "125",
+          "n_competing_masked": "7221",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 8.0271,
+          "ci_lower95": 5.4577,
+          "ci_upper95": 11.806,
+          "p_value": 0
+        }
+      },
+      "definite_acute_krt_28d": {
+        "database": "mimic",
+        "endpoint": "definite_acute_krt_capped_28d",
+        "n_excluded_died_or_disch_le_72h_masked": "642",
+        "n_excluded_early_krt_le_72h_masked": "189",
+        "n_landmark_72h_masked": "7781",
+        "crude_incidence_by_class": [
+          {
+            "traj_class": 1,
+            "n_masked": "6607",
+            "events_28d_masked": "71",
+            "crude_incidence_pct": 1.07
+          },
+          {
+            "traj_class": 3,
+            "n_masked": "738",
+            "events_28d_masked": "70",
+            "crude_incidence_pct": 9.49
+          }
+        ],
+        "fine_gray_death_competing_only": {
+          "censoring_spec": "death_competing_alive_discharge_censored",
+          "n_landmark_72h_masked": "7781",
+          "n_events_28d_masked": "146",
+          "n_competing_masked": "819",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 6.2848,
+          "ci_lower95": 4.4502,
+          "ci_upper95": 8.8757,
+          "p_value": 0
+        },
+        "fine_gray_death_and_alive_discharge_competing": {
+          "censoring_spec": "death_and_alive_discharge_both_competing",
+          "n_landmark_72h_masked": "7781",
+          "n_events_28d_masked": "146",
+          "n_competing_masked": "7184",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 7.0988,
+          "ci_lower95": 5.0086,
+          "ci_upper95": 10.0612,
+          "p_value": 0
+        }
+      }
+    },
+    "eicu": {
+      "original_crrt_28d": {
+        "database": "eicu",
+        "endpoint": "original_crrt_definition_capped_28d",
+        "n_excluded_died_or_disch_le_72h_masked": "1347",
+        "n_excluded_early_krt_le_72h_masked": "335",
+        "n_landmark_72h_masked": "7534",
+        "crude_incidence_by_class": [
+          {
+            "traj_class": 1,
+            "n_masked": "6572",
+            "events_28d_masked": "82",
+            "crude_incidence_pct": 1.25
+          },
+          {
+            "traj_class": 3,
+            "n_masked": "489",
+            "events_28d_masked": "50",
+            "crude_incidence_pct": 10.22
+          }
+        ],
+        "fine_gray_death_competing_only": {
+          "censoring_spec": "death_competing_alive_discharge_censored",
+          "n_landmark_72h_masked": "7534",
+          "n_events_28d_masked": "144",
+          "n_competing_masked": "807",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 6.3685,
+          "ci_lower95": 4.378,
+          "ci_upper95": 9.264,
+          "p_value": 0
+        },
+        "fine_gray_death_and_alive_discharge_competing": {
+          "censoring_spec": "death_and_alive_discharge_both_competing",
+          "n_landmark_72h_masked": "7534",
+          "n_events_28d_masked": "144",
+          "n_competing_masked": "7149",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 7.6081,
+          "ci_lower95": 5.2649,
+          "ci_upper95": 10.9943,
+          "p_value": 0
+        }
+      },
+      "strict_crrt_28d": {
+        "database": "eicu",
+        "endpoint": "strict_crrt_capped_28d",
+        "n_excluded_died_or_disch_le_72h_masked": "1347",
+        "n_excluded_early_krt_le_72h_masked": "99",
+        "n_landmark_72h_masked": "7770",
+        "crude_incidence_by_class": [
+          {
+            "traj_class": 1,
+            "n_masked": "6739",
+            "events_28d_masked": "31",
+            "crude_incidence_pct": 0.46
+          },
+          {
+            "traj_class": 3,
+            "n_masked": "529",
+            "events_28d_masked": "22",
+            "crude_incidence_pct": 4.16
+          }
+        ],
+        "fine_gray_death_competing_only": {
+          "censoring_spec": "death_competing_alive_discharge_censored",
+          "n_landmark_72h_masked": "7770",
+          "n_events_28d_masked": "60",
+          "n_competing_masked": "867",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 6.5062,
+          "ci_lower95": 3.5207,
+          "ci_upper95": 12.0235,
+          "p_value": 0
+        },
+        "fine_gray_death_and_alive_discharge_competing": {
+          "censoring_spec": "death_and_alive_discharge_both_competing",
+          "n_landmark_72h_masked": "7770",
+          "n_events_28d_masked": "60",
+          "n_competing_masked": "7437",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 7.7956,
+          "ci_lower95": 4.2731,
+          "ci_upper95": 14.2216,
+          "p_value": 0
+        }
+      },
+      "definite_acute_krt_28d": {
+        "database": "eicu",
+        "endpoint": "definite_acute_krt_capped_28d",
+        "n_excluded_died_or_disch_le_72h_masked": "1347",
+        "n_excluded_early_krt_le_72h_masked": "265",
+        "n_landmark_72h_masked": "7604",
+        "crude_incidence_by_class": [
+          {
+            "traj_class": 1,
+            "n_masked": "6624",
+            "events_28d_masked": "62",
+            "crude_incidence_pct": 0.94
+          },
+          {
+            "traj_class": 3,
+            "n_masked": "498",
+            "events_28d_masked": "39",
+            "crude_incidence_pct": 7.83
+          }
+        ],
+        "fine_gray_death_competing_only": {
+          "censoring_spec": "death_competing_alive_discharge_censored",
+          "n_landmark_72h_masked": "7604",
+          "n_events_28d_masked": "110",
+          "n_competing_masked": "826",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 6.2039,
+          "ci_lower95": 4.0263,
+          "ci_upper95": 9.5594,
+          "p_value": 0
+        },
+        "fine_gray_death_and_alive_discharge_competing": {
+          "censoring_spec": "death_and_alive_discharge_both_competing",
+          "n_landmark_72h_masked": "7604",
+          "n_events_28d_masked": "110",
+          "n_competing_masked": "7239",
+          "target_contrast": "Class_3_vs_Class_1",
+          "converged": true,
+          "adjusted_sHR": 7.473,
+          "ci_lower95": 4.905,
+          "ci_upper95": 11.3855,
+          "p_value": 0
+        }
+      }
+    }
+  }
+}
