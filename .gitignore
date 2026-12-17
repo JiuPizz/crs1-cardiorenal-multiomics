@@ -48,12 +48,17 @@ results/v3_unified/v3_04_csicu_unified.json
 results/v3_unified/v3_04_csicu_privacy_audit.json
 results/v3_unified/tmp_*
 results/v3_unified/cache/
+results/v4_final/v4_03_csicu_final.json
+results/v4_final/v4_03_csicu_privacy_audit.json
+results/v4_final/tmp_*
+results/v4_final/cache/
 Manuscript_Tables_and_Figures/
 NC_Submission_Package/
 NC_Final_Upload_Bundle/
 npjDM_Submission_Package/
 submission_*/
 submission_eclinicalmedicine_v3/
+submission_eclinicalmedicine_v4/
 投稿/
 logs/
 Rplots.pdf
@@ -83,6 +88,10 @@ Rplots.pdf
 !results/v3_unified/v3_03_strict48_unified.json
 !results/v3_unified/csicu_masked/
 !results/v3_unified/csicu_masked/**
+!results/v4_final/v4_01_boundary_kdigo72_bench.json
+!results/v4_final/v4_02_strict48_alignment.json
+!results/v4_final/csicu_masked/
+!results/v4_final/csicu_masked/**
 
 # Python / R / OS Artifacts
 .venv/
