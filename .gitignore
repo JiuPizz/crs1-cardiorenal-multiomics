@@ -44,11 +44,16 @@ results/audit_round1/audit_03_csicu_expansion.json
 results/audit_round1/audit_03_privacy_audit.json
 results/audit_round2/audit_06_csicu_round2.json
 results/audit_round2/audit_06_privacy_audit.json
+results/v3_unified/v3_04_csicu_unified.json
+results/v3_unified/v3_04_csicu_privacy_audit.json
+results/v3_unified/tmp_*
+results/v3_unified/cache/
 Manuscript_Tables_and_Figures/
 NC_Submission_Package/
 NC_Final_Upload_Bundle/
 npjDM_Submission_Package/
 submission_*/
+submission_eclinicalmedicine_v3/
 投稿/
 logs/
 Rplots.pdf
@@ -73,6 +78,11 @@ Rplots.pdf
 !results/audit_round2/audit_05_centers_and_subgroups.json
 !results/audit_round2/csicu_masked/
 !results/audit_round2/csicu_masked/**
+!results/v3_unified/v3_01_unified_krt_landmark.json
+!results/v3_unified/v3_02_kdigo72_and_ablation.json
+!results/v3_unified/v3_03_strict48_unified.json
+!results/v3_unified/csicu_masked/
+!results/v3_unified/csicu_masked/**
 
 # Python / R / OS Artifacts
 .venv/

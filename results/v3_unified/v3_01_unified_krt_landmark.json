@@ -1,0 +1,1592 @@
+{
+  "audit_id": "v3_01_unified_krt_and_landmark",
+  "generated_at_utc": "2026-12-16T14:51:59Z",
+  "execution_mode": "real",
+  "elapsed_sec": 113.7,
+  "single_source_of_truth_definitions": {
+    "primary_krt_endpoint": "First recorded definite acute KRT (MIMIC procedureevents 225802/225803/225809/225441/225805; eICU treatment explicit CRRT/CVVH/'c v v h'/SLED/dialysis/RRT excluding isolated ultrafiltration/SCUF-only & IO-only) occurring <= 672 h from ICU admission.",
+    "primary_competing_risk_spec": "Dual competing risks: in-hospital death <= 672 h OR alive hospital discharge <= 672 h prior to KRT coded as competing event (status=2L); administrative censoring at Day 28 (672 h).",
+    "primary_landmark_discharge_rule": "hosp_disch_hr_from_icu with fallback to icu_los_hours if missing/non-positive (guarantees zero arbitrary loss of alive patients).",
+    "primary_us_covariate_matrix_7var": [
+      "age_per_10yr",
+      "gender_male",
+      "baseline_ckd_flag",
+      "has_cardiogenic_shock",
+      "baseline_lactate_imputed",
+      "lactate_missing_flag",
+      "non_renal_sofa_w0"
+    ],
+    "locked_cache_dir_relative": "data/processed/real/v3_unified"
+  },
+  "privacy_guard": {
+    "individual_rows_exported": false,
+    "extrema_excluded": true,
+    "small_cell_threshold": 10
+  },
+  "mimic_iv": {
+    "n_cohort_with_traj_masked": 8612,
+    "raw_timestamp_missingness": {
+      "raw_dischtime_null_n_masked": 0,
+      "raw_icu_outtime_null_n_masked": 0,
+      "raw_dead_without_deathtime_n_masked": 0,
+      "hosp_disch_hr_from_icu_null_n_masked": 0
+    },
+    "reconciliation_discharge_rules": {
+      "strict_non_missing": {
+        "n_total_masked": 8612,
+        "n_excl_early_krt_le72h_masked": 220,
+        "n_excl_missing_disch_masked": 0,
+        "n_excl_death_le72h_masked": 301,
+        "n_excl_alive_disch_le72h_masked": 310,
+        "n_at_risk_72h_masked": 7781,
+        "n_post72_krt_le672h_masked": 146,
+        "n_post72_krt_gt672h_masked": "<10",
+        "n_comp_death_28d_masked": 819,
+        "n_comp_alive_disch_28d_masked": 6365,
+        "n_admin_censored_28d_masked": 451
+      },
+      "fallback_icu_los_v3_locked": {
+        "n_total_masked": 8612,
+        "n_excl_early_krt_le72h_masked": 220,
+        "n_excl_missing_disch_masked": 0,
+        "n_excl_death_le72h_masked": 301,
+        "n_excl_alive_disch_le72h_masked": 310,
+        "n_at_risk_72h_masked": 7781,
+        "n_post72_krt_le672h_masked": 146,
+        "n_post72_krt_gt672h_masked": "<10",
+        "n_comp_death_28d_masked": 819,
+        "n_comp_alive_disch_28d_masked": 6365,
+        "n_admin_censored_28d_masked": 451
+      },
+      "migration_strict_to_locked": {
+        "n_total_migrated_masked": 0,
+        "non_diagonal_transitions": [],
+        "full_crosstab_masked": {
+          "excl_death_le72h": {
+            "excl_death_le72h": 301,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_disch_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 310,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_early_krt_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 220,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_admin_censored_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 451,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_alive_disch_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 6365,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_death_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 819,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_post72_krt_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 146
+          }
+        }
+      }
+    },
+    "observation_boundary_icu_vs_hospital": {
+      "n_lm48_at_risk_masked": 8163,
+      "at_48h_still_in_index_icu_n_masked": 5956,
+      "at_48h_still_in_index_icu_pct": 72.96,
+      "at_48h_transferred_to_ward_n_masked": 2207,
+      "at_48h_transferred_to_ward_pct": 27.04,
+      "n_lm72_at_risk_masked": 7781,
+      "at_72h_still_in_index_icu_n_masked": 4238,
+      "at_72h_still_in_index_icu_pct": 54.47,
+      "at_72h_transferred_to_ward_n_masked": 3543,
+      "at_72h_transferred_to_ward_pct": 45.53,
+      "multi_icu_stays_same_hosp_n_masked": 1185,
+      "multi_icu_stays_same_hosp_pct": 13.76,
+      "post72h_krt28_recorded_after_index_icu_outtime_n_masked": 0,
+      "capture_scope_note": "MIMIC-IV procedureevents are keyed to index ICU stay_id; KRT occurring after transfer to general ward or a subsequent ICU stay is not captured by index stay_id."
+    },
+    "make28_and_ckd": {
+      "overall_cohort": {
+        "n_masked": 8612,
+        "make28_n_masked": 1641,
+        "make28_pct": 19.05,
+        "component_death_28d_n_masked": 1305,
+        "component_death_28d_share_of_make28_pct": 79.52,
+        "component_krt_28d_n_masked": 366,
+        "component_krt_28d_share_of_make28_pct": 22.3,
+        "component_persistent_scr_2x_n_masked": 503,
+        "component_persistent_scr_2x_share_of_make28_pct": 30.65,
+        "pure_renal_composite_excl_death_n_masked": 795,
+        "pure_renal_composite_excl_death_pct": 9.23,
+        "non_death_only_make28_n_masked": 336,
+        "last_scr_evaluability": {
+          "evaluable_n_masked": 8579,
+          "evaluable_pct": 99.62,
+          "unassessable_total_n_masked": 33,
+          "missing_baseline_scr_n_masked": 24,
+          "missing_last_scr_28d_n_masked": 25,
+          "unassessable_among_died_28d_n_masked": "<10",
+          "unassessable_among_alive_disch_n_masked": 26,
+          "note": "Unassessable last SCr (>=2x) coded as 0 in MAKE-28; patients who died within 28d are already captured by the death_28d component."
+        },
+        "by_class": {
+          "Class_1": {
+            "n_masked": 7201,
+            "make28_n_masked": 1107,
+            "make28_pct": 15.37,
+            "pure_renal_n_masked": 406,
+            "pure_renal_pct": 5.64,
+            "krt_28d_n_masked": 161,
+            "krt_28d_pct": 2.24,
+            "death_28d_n_masked": 923,
+            "death_28d_pct": 12.82
+          },
+          "Class_2": {
+            "n_masked": 526,
+            "make28_n_masked": 135,
+            "make28_pct": 25.67,
+            "pure_renal_n_masked": 86,
+            "pure_renal_pct": 16.35,
+            "krt_28d_n_masked": 85,
+            "krt_28d_pct": 16.16,
+            "death_28d_n_masked": 88,
+            "death_28d_pct": 16.73
+          },
+          "Class_3": {
+            "n_masked": 885,
+            "make28_n_masked": 399,
+            "make28_pct": 45.08,
+            "pure_renal_n_masked": 303,
+            "pure_renal_pct": 34.24,
+            "krt_28d_n_masked": 120,
+            "krt_28d_pct": 13.56,
+            "death_28d_n_masked": 294,
+            "death_28d_pct": 33.22
+          }
+        }
+      },
+      "locked_72h_landmark": {
+        "n_masked": 7781,
+        "make28_n_masked": 1109,
+        "make28_pct": 14.25,
+        "component_death_28d_n_masked": 884,
+        "component_death_28d_share_of_make28_pct": 79.71,
+        "component_krt_28d_n_masked": 146,
+        "component_krt_28d_share_of_make28_pct": 13.17,
+        "component_persistent_scr_2x_n_masked": 403,
+        "component_persistent_scr_2x_share_of_make28_pct": 36.34,
+        "pure_renal_composite_excl_death_n_masked": 508,
+        "pure_renal_composite_excl_death_pct": 6.53,
+        "non_death_only_make28_n_masked": 225,
+        "last_scr_evaluability": {
+          "evaluable_n_masked": 7755,
+          "evaluable_pct": 99.67,
+          "unassessable_total_n_masked": 26,
+          "missing_baseline_scr_n_masked": 23,
+          "missing_last_scr_28d_n_masked": 18,
+          "unassessable_among_died_28d_n_masked": "<10",
+          "unassessable_among_alive_disch_n_masked": 23,
+          "note": "Unassessable last SCr (>=2x) coded as 0 in MAKE-28; patients who died within 28d are already captured by the death_28d component."
+        },
+        "by_class": {
+          "Class_1": {
+            "n_masked": 6607,
+            "make28_n_masked": 806,
+            "make28_pct": 12.2,
+            "pure_renal_n_masked": 302,
+            "pure_renal_pct": 4.57,
+            "krt_28d_n_masked": 71,
+            "krt_28d_pct": 1.07,
+            "death_28d_n_masked": 666,
+            "death_28d_pct": 10.08
+          },
+          "Class_2": {
+            "n_masked": 436,
+            "make28_n_masked": 48,
+            "make28_pct": 11.01,
+            "pure_renal_n_masked": "<10",
+            "pure_renal_pct": null,
+            "krt_28d_n_masked": "<10",
+            "krt_28d_pct": null,
+            "death_28d_n_masked": 43,
+            "death_28d_pct": 9.86
+          },
+          "Class_3": {
+            "n_masked": 738,
+            "make28_n_masked": 255,
+            "make28_pct": 34.55,
+            "pure_renal_n_masked": 200,
+            "pure_renal_pct": 27.1,
+            "krt_28d_n_masked": 70,
+            "krt_28d_pct": 9.49,
+            "death_28d_n_masked": 175,
+            "death_28d_pct": 23.71
+          }
+        }
+      },
+      "ckd_definition_audit": {
+        "n_cohort_masked": 8612,
+        "includes_unspecified_ckd_in_flag": true,
+        "all_ckd_flag_n_masked": 2785,
+        "all_ckd_flag_pct": 32.34,
+        "staged_ckd_3_4_n_masked": 1313,
+        "staged_ckd_3_4_pct_of_cohort": 15.25,
+        "staged_ckd_3_4_share_of_all_ckd_pct": 47.15,
+        "ckd_stage_3_n_masked": 1001,
+        "ckd_stage_4_n_masked": 312,
+        "ckd_unspecified_n_masked": 1472,
+        "ckd_unspecified_pct_of_cohort": 17.09,
+        "ckd_unspecified_share_of_all_ckd_pct": 52.85
+      }
+    }
+  },
+  "eicu_crd": {
+    "n_cohort_with_traj_masked": 9216,
+    "dictionary_token_diagnostics": {
+      "dict_audit01_any_n_masked": 424,
+      "dict_round2_any_n_masked": 411,
+      "dict_v3_unified_any_n_masked": 411,
+      "strict_crrt_any_n_masked": 188,
+      "has_spaced_c_v_v_h_n_masked": 188,
+      "has_scuf_n_masked": 0,
+      "has_sled_n_masked": "<10",
+      "has_renal_replacement_phrase_n_masked": 0,
+      "has_dialysis_and_uf_same_str_n_masked": 31,
+      "has_isolated_uf_only_str_n_masked": 0,
+      "io_dialysistotal_only_without_v3_tx_n_masked": 111
+    },
+    "raw_timestamp_missingness": {
+      "raw_hospitaldischargeoffset_null_n_masked": 0,
+      "raw_hospitaldischargeoffset_le0_n_masked": "<10",
+      "raw_hospitaldischargeoffset_lt_unitdischargeoffset_n_masked": 156,
+      "raw_unitdischargeoffset_null_n_masked": 0,
+      "raw_hospitaldischargestatus_blank_n_masked": 97,
+      "hosp_disch_hr_from_icu_null_n_masked": 0,
+      "hosp_disch_hr_from_icu_le0_n_masked": 0
+    },
+    "reconciliation_2x2_grid_and_v3_locked": {
+      "cells": {
+        "dict_audit01__strict_non_missing": {
+          "n_total_masked": 9216,
+          "n_excl_early_krt_le72h_masked": 311,
+          "n_excl_missing_disch_masked": 0,
+          "n_excl_death_le72h_masked": 367,
+          "n_excl_alive_disch_le72h_masked": 934,
+          "n_at_risk_72h_masked": 7604,
+          "n_post72_krt_le672h_masked": 110,
+          "n_post72_krt_gt672h_masked": "<10",
+          "n_comp_death_28d_masked": 826,
+          "n_comp_alive_disch_28d_masked": 6413,
+          "n_admin_censored_28d_masked": 255
+        },
+        "dict_audit01__fallback_icu_los": {
+          "n_total_masked": 9216,
+          "n_excl_early_krt_le72h_masked": 311,
+          "n_excl_missing_disch_masked": 0,
+          "n_excl_death_le72h_masked": 367,
+          "n_excl_alive_disch_le72h_masked": 934,
+          "n_at_risk_72h_masked": 7604,
+          "n_post72_krt_le672h_masked": 110,
+          "n_post72_krt_gt672h_masked": "<10",
+          "n_comp_death_28d_masked": 826,
+          "n_comp_alive_disch_28d_masked": 6413,
+          "n_admin_censored_28d_masked": 255
+        },
+        "dict_round2__strict_non_missing": {
+          "n_total_masked": 9216,
+          "n_excl_early_krt_le72h_masked": 299,
+          "n_excl_missing_disch_masked": 0,
+          "n_excl_death_le72h_masked": 367,
+          "n_excl_alive_disch_le72h_masked": 934,
+          "n_at_risk_72h_masked": 7616,
+          "n_post72_krt_le672h_masked": 109,
+          "n_post72_krt_gt672h_masked": "<10",
+          "n_comp_death_28d_masked": 831,
+          "n_comp_alive_disch_28d_masked": 6420,
+          "n_admin_censored_28d_masked": 256
+        },
+        "dict_round2__fallback_icu_los": {
+          "n_total_masked": 9216,
+          "n_excl_early_krt_le72h_masked": 299,
+          "n_excl_missing_disch_masked": 0,
+          "n_excl_death_le72h_masked": 367,
+          "n_excl_alive_disch_le72h_masked": 934,
+          "n_at_risk_72h_masked": 7616,
+          "n_post72_krt_le672h_masked": 109,
+          "n_post72_krt_gt672h_masked": "<10",
+          "n_comp_death_28d_masked": 831,
+          "n_comp_alive_disch_28d_masked": 6420,
+          "n_admin_censored_28d_masked": 256
+        },
+        "dict_v3_unified__strict_non_missing": {
+          "n_total_masked": 9216,
+          "n_excl_early_krt_le72h_masked": 299,
+          "n_excl_missing_disch_masked": 0,
+          "n_excl_death_le72h_masked": 367,
+          "n_excl_alive_disch_le72h_masked": 934,
+          "n_at_risk_72h_masked": 7616,
+          "n_post72_krt_le672h_masked": 109,
+          "n_post72_krt_gt672h_masked": "<10",
+          "n_comp_death_28d_masked": 831,
+          "n_comp_alive_disch_28d_masked": 6420,
+          "n_admin_censored_28d_masked": 256
+        },
+        "dict_v3_unified__fallback_icu_los": {
+          "n_total_masked": 9216,
+          "n_excl_early_krt_le72h_masked": 299,
+          "n_excl_missing_disch_masked": 0,
+          "n_excl_death_le72h_masked": 367,
+          "n_excl_alive_disch_le72h_masked": 934,
+          "n_at_risk_72h_masked": 7616,
+          "n_post72_krt_le672h_masked": 109,
+          "n_post72_krt_gt672h_masked": "<10",
+          "n_comp_death_28d_masked": 831,
+          "n_comp_alive_disch_28d_masked": 6420,
+          "n_admin_censored_28d_masked": 256
+        }
+      },
+      "migration_audit01_strict_vs_round2_fallback": {
+        "n_total_migrated_masked": 15,
+        "non_diagonal_transitions": [
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_admin_censored_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_comp_alive_disch_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_comp_death_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_post72_krt_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "lm72_post72_krt_28d",
+            "to_state": "lm72_comp_death_28d",
+            "n_masked": "<10"
+          }
+        ],
+        "full_crosstab_masked": {
+          "excl_death_le72h": {
+            "excl_death_le72h": 367,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_disch_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 934,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_early_krt_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 299,
+            "lm72_admin_censored_28d": "<10",
+            "lm72_comp_alive_disch_28d": "<10",
+            "lm72_comp_death_28d": "<10",
+            "lm72_post72_krt_28d": "<10"
+          },
+          "lm72_admin_censored_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 255,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_alive_disch_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 6413,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_death_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 826,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_post72_krt_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": "<10",
+            "lm72_post72_krt_28d": 107
+          }
+        }
+      },
+      "migration_audit01_strict_vs_v3_locked": {
+        "n_total_migrated_masked": 15,
+        "non_diagonal_transitions": [
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_admin_censored_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_comp_alive_disch_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_comp_death_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "excl_early_krt_le72h",
+            "to_state": "lm72_post72_krt_28d",
+            "n_masked": "<10"
+          },
+          {
+            "from_state": "lm72_post72_krt_28d",
+            "to_state": "lm72_comp_death_28d",
+            "n_masked": "<10"
+          }
+        ],
+        "full_crosstab_masked": {
+          "excl_death_le72h": {
+            "excl_death_le72h": 367,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_disch_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 934,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_early_krt_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 299,
+            "lm72_admin_censored_28d": "<10",
+            "lm72_comp_alive_disch_28d": "<10",
+            "lm72_comp_death_28d": "<10",
+            "lm72_post72_krt_28d": "<10"
+          },
+          "lm72_admin_censored_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 255,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_alive_disch_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 6413,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_death_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 826,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_post72_krt_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": "<10",
+            "lm72_post72_krt_28d": 107
+          }
+        }
+      },
+      "migration_round2_fallback_vs_v3_locked": {
+        "n_total_migrated_masked": 0,
+        "non_diagonal_transitions": [],
+        "full_crosstab_masked": {
+          "excl_death_le72h": {
+            "excl_death_le72h": 367,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_disch_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 934,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "excl_early_krt_le72h": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 299,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_admin_censored_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 256,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_alive_disch_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 6420,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_comp_death_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 831,
+            "lm72_post72_krt_28d": 0
+          },
+          "lm72_post72_krt_28d": {
+            "excl_death_le72h": 0,
+            "excl_disch_le72h": 0,
+            "excl_early_krt_le72h": 0,
+            "lm72_admin_censored_28d": 0,
+            "lm72_comp_alive_disch_28d": 0,
+            "lm72_comp_death_28d": 0,
+            "lm72_post72_krt_28d": 109
+          }
+        }
+      }
+    },
+    "eicu_hospital_funnel_and_treatment_coverage": {
+      "raw_hospitals_in_eicu_patient": 208,
+      "trajectory_assigned_hospitals": 191,
+      "hospital_table_available": true,
+      "hospital_treatment_coverage_pct_med_iqr": {
+        "n_masked": 191,
+        "median": 100.0,
+        "q25": 94.0,
+        "q75": 100.0
+      },
+      "hospitals_tx_cov_eq_0pct": 14,
+      "hospitals_tx_cov_gt0_lt50pct": "<10",
+      "hospitals_tx_cov_ge_50pct": 173,
+      "hospitals_tx_cov_ge_80pct": 158,
+      "hospital_pos_intake_coverage_pct_med_iqr": {
+        "n_masked": 191,
+        "median": 71.4,
+        "q25": 0.0,
+        "q75": 100.0
+      },
+      "treatment_offset_scope_note": "eICU treatment.treatmentOffset is in minutes from index ICU admission (unitadmittime); records are charted primarily during the index ICU stay, though some interfaces log offsets slightly beyond unitdischargeoffset."
+    },
+    "observation_boundary_icu_vs_hospital": {
+      "n_lm48_at_risk_masked": 8413,
+      "at_48h_still_in_index_icu_n_masked": 6232,
+      "at_48h_still_in_index_icu_pct": 74.08,
+      "at_48h_transferred_to_ward_n_masked": 2181,
+      "at_48h_transferred_to_ward_pct": 25.92,
+      "n_lm72_at_risk_masked": 7616,
+      "at_72h_still_in_index_icu_n_masked": 4255,
+      "at_72h_still_in_index_icu_pct": 55.87,
+      "at_72h_transferred_to_ward_n_masked": 3361,
+      "at_72h_transferred_to_ward_pct": 44.13,
+      "multi_icu_stays_same_hosp_n_masked": 1316,
+      "multi_icu_stays_same_hosp_pct": 14.28,
+      "post72h_krt28_recorded_after_index_icu_outtime_n_masked": "<10"
+    },
+    "make28_and_ckd": {
+      "overall_cohort": {
+        "n_masked": 9216,
+        "make28_n_masked": 1752,
+        "make28_pct": 19.01,
+        "component_death_28d_n_masked": 1351,
+        "component_death_28d_share_of_make28_pct": 77.11,
+        "component_krt_28d_n_masked": 408,
+        "component_krt_28d_share_of_make28_pct": 23.29,
+        "component_persistent_scr_2x_n_masked": 430,
+        "component_persistent_scr_2x_share_of_make28_pct": 24.54,
+        "pure_renal_composite_excl_death_n_masked": 771,
+        "pure_renal_composite_excl_death_pct": 8.37,
+        "non_death_only_make28_n_masked": 401,
+        "last_scr_evaluability": {
+          "evaluable_n_masked": 9065,
+          "evaluable_pct": 98.36,
+          "unassessable_total_n_masked": 151,
+          "missing_baseline_scr_n_masked": 90,
+          "missing_last_scr_28d_n_masked": 98,
+          "unassessable_among_died_28d_n_masked": 17,
+          "unassessable_among_alive_disch_n_masked": 134,
+          "note": "Unassessable last SCr (>=2x) coded as 0 in MAKE-28; patients who died within 28d are already captured by the death_28d component."
+        },
+        "by_class": {
+          "Class_1": {
+            "n_masked": 7976,
+            "make28_n_masked": 1238,
+            "make28_pct": 15.52,
+            "pure_renal_n_masked": 424,
+            "pure_renal_pct": 5.32,
+            "krt_28d_n_masked": 227,
+            "krt_28d_pct": 2.85,
+            "death_28d_n_masked": 1000,
+            "death_28d_pct": 12.54
+          },
+          "Class_2": {
+            "n_masked": 595,
+            "make28_n_masked": 162,
+            "make28_pct": 27.23,
+            "pure_renal_n_masked": 97,
+            "pure_renal_pct": 16.3,
+            "krt_28d_n_masked": 91,
+            "krt_28d_pct": 15.29,
+            "death_28d_n_masked": 106,
+            "death_28d_pct": 17.82
+          },
+          "Class_3": {
+            "n_masked": 645,
+            "make28_n_masked": 352,
+            "make28_pct": 54.57,
+            "pure_renal_n_masked": 250,
+            "pure_renal_pct": 38.76,
+            "krt_28d_n_masked": 90,
+            "krt_28d_pct": 13.95,
+            "death_28d_n_masked": 245,
+            "death_28d_pct": 37.98
+          }
+        }
+      },
+      "locked_72h_landmark": {
+        "n_masked": 7616,
+        "make28_n_masked": 1080,
+        "make28_pct": 14.18,
+        "component_death_28d_n_masked": 879,
+        "component_death_28d_share_of_make28_pct": 81.39,
+        "component_krt_28d_n_masked": 109,
+        "component_krt_28d_share_of_make28_pct": 10.09,
+        "component_persistent_scr_2x_n_masked": 322,
+        "component_persistent_scr_2x_share_of_make28_pct": 29.81,
+        "pure_renal_composite_excl_death_n_masked": 395,
+        "pure_renal_composite_excl_death_pct": 5.19,
+        "non_death_only_make28_n_masked": 201,
+        "last_scr_evaluability": {
+          "evaluable_n_masked": 7516,
+          "evaluable_pct": 98.69,
+          "unassessable_total_n_masked": 100,
+          "missing_baseline_scr_n_masked": 69,
+          "missing_last_scr_28d_n_masked": 59,
+          "unassessable_among_died_28d_n_masked": 10,
+          "unassessable_among_alive_disch_n_masked": 90,
+          "note": "Unassessable last SCr (>=2x) coded as 0 in MAKE-28; patients who died within 28d are already captured by the death_28d component."
+        },
+        "by_class": {
+          "Class_1": {
+            "n_masked": 6630,
+            "make28_n_masked": 787,
+            "make28_pct": 11.87,
+            "pure_renal_n_masked": 229,
+            "pure_renal_pct": 3.45,
+            "krt_28d_n_masked": 60,
+            "krt_28d_pct": 0.9,
+            "death_28d_n_masked": 675,
+            "death_28d_pct": 10.18
+          },
+          "Class_2": {
+            "n_masked": 482,
+            "make28_n_masked": 69,
+            "make28_pct": 14.32,
+            "pure_renal_n_masked": 15,
+            "pure_renal_pct": 3.11,
+            "krt_28d_n_masked": "<10",
+            "krt_28d_pct": null,
+            "death_28d_n_masked": 60,
+            "death_28d_pct": 12.45
+          },
+          "Class_3": {
+            "n_masked": 504,
+            "make28_n_masked": 224,
+            "make28_pct": 44.44,
+            "pure_renal_n_masked": 151,
+            "pure_renal_pct": 29.96,
+            "krt_28d_n_masked": 40,
+            "krt_28d_pct": 7.94,
+            "death_28d_n_masked": 144,
+            "death_28d_pct": 28.57
+          }
+        }
+      },
+      "ckd_definition_audit": {
+        "n_cohort_masked": 9216,
+        "includes_unspecified_ckd_in_flag": true,
+        "all_ckd_flag_n_masked": 2223,
+        "all_ckd_flag_pct": 24.12,
+        "staged_ckd_3_4_n_masked": 509,
+        "staged_ckd_3_4_pct_of_cohort": 5.52,
+        "staged_ckd_3_4_share_of_all_ckd_pct": 22.9,
+        "ckd_stage_3_n_masked": 345,
+        "ckd_stage_4_n_masked": 164,
+        "ckd_unspecified_n_masked": 1714,
+        "ckd_unspecified_pct_of_cohort": 18.6,
+        "ckd_unspecified_share_of_all_ckd_pct": 77.1
+      }
+    }
+  },
+  "landmark_72h_unified_regressions": {
+    "locked_primary_covariates_7var": [
+      "age_per_10yr",
+      "gender_male",
+      "baseline_ckd_flag",
+      "has_cardiogenic_shock",
+      "baseline_lactate_imputed",
+      "lactate_missing_flag",
+      "non_renal_sofa_w0"
+    ],
+    "sensitivity_covariates_6var_no_shock": [
+      "age_per_10yr",
+      "gender_male",
+      "baseline_ckd_flag",
+      "baseline_lactate_imputed",
+      "lactate_missing_flag",
+      "non_renal_sofa_w0"
+    ],
+    "mimic_iv": {
+      "primary_7cov_dual_comp_fine_gray": {
+        "n_at_risk_masked": 7781,
+        "n_events_masked": 146,
+        "n_competing_masked": 7184,
+        "covariates_used": [
+          "age_per_10yr",
+          "gender_male",
+          "baseline_ckd_flag",
+          "has_cardiogenic_shock",
+          "baseline_lactate_imputed",
+          "lactate_missing_flag",
+          "non_renal_sofa_w0"
+        ],
+        "covariates_dropped_zero_var": [],
+        "crude_by_class": {
+          "Class_1": {
+            "n_masked": 6607,
+            "events_masked": 71,
+            "crude_pct": 1.07
+          },
+          "Class_2": {
+            "n_masked": 436,
+            "events_masked": "<10",
+            "crude_pct": null
+          },
+          "Class_3": {
+            "n_masked": 738,
+            "events_masked": 70,
+            "crude_pct": 9.49
+          }
+        },
+        "converged": true,
+        "c3_vs_c1_sHR": 6.537,
+        "ci_low": 4.621,
+        "ci_high": 9.249,
+        "p_value": 2.763e-26,
+        "c2_vs_c1_sHR": 0.771,
+        "c2_ci_low": 0.312,
+        "c2_ci_high": 1.906,
+        "c2_p_value": 0.5737
+      },
+      "primary_7cov_percentile_bootstrap": {
+        "n_boot_requested": 1000,
+        "n_boot_converged": 1000,
+        "resampling_unit": "patient_percentile",
+        "covariates_used": [
+          "age_per_10yr",
+          "gender_male",
+          "baseline_ckd_flag",
+          "has_cardiogenic_shock",
+          "baseline_lactate_imputed",
+          "lactate_missing_flag",
+          "non_renal_sofa_w0"
+        ],
+        "point_sHR": 6.537,
+        "boot_ci_low": 4.668,
+        "boot_ci_high": 9.142,
+        "boot_empirical_p": 0.001
+      },
+      "sensitivities": {
+        "six_cov_no_shock_dual_comp": {
+          "n_at_risk_masked": 7781,
+          "n_events_masked": 146,
+          "n_competing_masked": 7184,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 6607,
+              "events_masked": 71,
+              "crude_pct": 1.07
+            },
+            "Class_2": {
+              "n_masked": 436,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 738,
+              "events_masked": 70,
+              "crude_pct": 9.49
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 7.099,
+          "ci_low": 5.009,
+          "ci_high": 10.061,
+          "p_value": 3.256e-28,
+          "c2_vs_c1_sHR": 0.846,
+          "c2_ci_low": 0.339,
+          "c2_ci_high": 2.108,
+          "c2_p_value": 0.7193
+        },
+        "seven_cov_death_only_comp": {
+          "n_at_risk_masked": 7781,
+          "n_events_masked": 146,
+          "n_competing_masked": 819,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 6607,
+              "events_masked": 71,
+              "crude_pct": 1.07
+            },
+            "Class_2": {
+              "n_masked": 436,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 738,
+              "events_masked": 70,
+              "crude_pct": 9.49
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 5.882,
+          "ci_low": 4.173,
+          "ci_high": 8.292,
+          "p_value": 4.694e-24,
+          "c2_vs_c1_sHR": 0.722,
+          "c2_ci_low": 0.292,
+          "c2_ci_high": 1.784,
+          "c2_p_value": 0.48
+        },
+        "index_icu_only_krt_icu_disch_comp": {
+          "n_at_risk_masked": 4252,
+          "n_events_masked": 146,
+          "n_competing_masked": 4041,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 3363,
+              "events_masked": 71,
+              "crude_pct": 2.11
+            },
+            "Class_2": {
+              "n_masked": 287,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 602,
+              "events_masked": 70,
+              "crude_pct": 11.63
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 4.876,
+          "ci_low": 3.474,
+          "ci_high": 6.843,
+          "p_value": 5.048e-20,
+          "c2_vs_c1_sHR": 0.666,
+          "c2_ci_low": 0.27,
+          "c2_ci_high": 1.648,
+          "c2_p_value": 0.3796
+        },
+        "still_in_index_icu_at_72h_subset": {
+          "n_at_risk_masked": 4238,
+          "n_events_masked": 146,
+          "n_competing_masked": 3742,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 3355,
+              "events_masked": 71,
+              "crude_pct": 2.12
+            },
+            "Class_2": {
+              "n_masked": 286,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 597,
+              "events_masked": 70,
+              "crude_pct": 11.73
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 4.942,
+          "ci_low": 3.522,
+          "ci_high": 6.936,
+          "p_value": 2.452e-20,
+          "c2_vs_c1_sHR": 0.671,
+          "c2_ci_low": 0.272,
+          "c2_ci_high": 1.658,
+          "c2_p_value": 0.3873
+        },
+        "strict_crrt_28d_dual_comp": {
+          "n_at_risk_masked": 7803,
+          "n_events_masked": 125,
+          "n_competing_masked": 7221,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 6618,
+              "events_masked": 56,
+              "crude_pct": 0.85
+            },
+            "Class_2": {
+              "n_masked": 440,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 745,
+              "events_masked": 64,
+              "crude_pct": 8.59
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 7.32,
+          "ci_low": 5.001,
+          "ci_high": 10.716,
+          "p_value": 1.335e-24,
+          "c2_vs_c1_sHR": 0.946,
+          "c2_ci_low": 0.38,
+          "c2_ci_high": 2.356,
+          "c2_p_value": 0.9051
+        }
+      },
+      "make28_and_pure_renal_adjusted_rr": {
+        "make28_28d_7cov": {
+          "n_at_risk_masked": 7781,
+          "events_masked": 1109,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "se_type": "HC0_robust",
+          "c3_vs_c1_RR": 2.148,
+          "ci_low": 1.901,
+          "ci_high": 2.428,
+          "p_value": 1.68e-34
+        },
+        "pure_renal_28d_7cov": {
+          "n_at_risk_masked": 7781,
+          "events_masked": 508,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "se_type": "HC0_robust",
+          "c3_vs_c1_RR": 4.67,
+          "ci_low": 3.933,
+          "ci_high": 5.545,
+          "p_value": 2.901e-69
+        },
+        "death_28d_7cov": {
+          "n_at_risk_masked": 7781,
+          "events_masked": 884,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "se_type": "HC0_robust",
+          "c3_vs_c1_RR": 1.74,
+          "ci_low": 1.493,
+          "ci_high": 2.028,
+          "p_value": 1.314e-12
+        }
+      }
+    },
+    "eicu_crd": {
+      "primary_7cov_dual_comp_fine_gray": {
+        "n_at_risk_masked": 7616,
+        "n_events_masked": 109,
+        "n_competing_masked": 7251,
+        "covariates_used": [
+          "age_per_10yr",
+          "gender_male",
+          "baseline_ckd_flag",
+          "has_cardiogenic_shock",
+          "baseline_lactate_imputed",
+          "lactate_missing_flag",
+          "non_renal_sofa_w0"
+        ],
+        "covariates_dropped_zero_var": [],
+        "crude_by_class": {
+          "Class_1": {
+            "n_masked": 6630,
+            "events_masked": 60,
+            "crude_pct": 0.9
+          },
+          "Class_2": {
+            "n_masked": 482,
+            "events_masked": "<10",
+            "crude_pct": null
+          },
+          "Class_3": {
+            "n_masked": 504,
+            "events_masked": 40,
+            "crude_pct": 7.94
+          }
+        },
+        "converged": true,
+        "c3_vs_c1_sHR": 6.399,
+        "ci_low": 4.147,
+        "ci_high": 9.876,
+        "p_value": 5.09e-17,
+        "c2_vs_c1_sHR": 1.434,
+        "c2_ci_low": 0.699,
+        "c2_ci_high": 2.943,
+        "c2_p_value": 0.3252
+      },
+      "primary_7cov_hospital_cluster_bootstrap": {
+        "n_boot_requested": 1000,
+        "n_boot_converged": 1000,
+        "resampling_unit": "cluster_hospitalid",
+        "covariates_used": [
+          "age_per_10yr",
+          "gender_male",
+          "baseline_ckd_flag",
+          "has_cardiogenic_shock",
+          "baseline_lactate_imputed",
+          "lactate_missing_flag",
+          "non_renal_sofa_w0"
+        ],
+        "point_sHR": 6.399,
+        "boot_ci_low": 4.05,
+        "boot_ci_high": 10.257,
+        "boot_empirical_p": 0.001
+      },
+      "sensitivities": {
+        "six_cov_no_shock_dual_comp": {
+          "n_at_risk_masked": 7616,
+          "n_events_masked": 109,
+          "n_competing_masked": 7251,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 6630,
+              "events_masked": 60,
+              "crude_pct": 0.9
+            },
+            "Class_2": {
+              "n_masked": 482,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 504,
+              "events_masked": 40,
+              "crude_pct": 7.94
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 7.958,
+          "ci_low": 5.229,
+          "ci_high": 12.111,
+          "p_value": 3.62e-22,
+          "c2_vs_c1_sHR": 1.744,
+          "c2_ci_low": 0.85,
+          "c2_ci_high": 3.581,
+          "c2_p_value": 0.1294
+        },
+        "six_cov_no_shock_cluster_boot": {
+          "n_boot_requested": 1000,
+          "n_boot_converged": 1000,
+          "resampling_unit": "cluster_hospitalid",
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "point_sHR": 7.958,
+          "boot_ci_low": 4.955,
+          "boot_ci_high": 12.687,
+          "boot_empirical_p": 0.001
+        },
+        "seven_cov_death_only_comp": {
+          "n_at_risk_masked": 7616,
+          "n_events_masked": 109,
+          "n_competing_masked": 831,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 6630,
+              "events_masked": 60,
+              "crude_pct": 0.9
+            },
+            "Class_2": {
+              "n_masked": 482,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 504,
+              "events_masked": 40,
+              "crude_pct": 7.94
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 5.335,
+          "ci_low": 3.399,
+          "ci_high": 8.374,
+          "p_value": 3.369e-13,
+          "c2_vs_c1_sHR": 1.406,
+          "c2_ci_low": 0.688,
+          "c2_ci_high": 2.875,
+          "c2_p_value": 0.3501
+        },
+        "index_icu_only_krt_icu_disch_comp": {
+          "n_at_risk_masked": 4255,
+          "n_events_masked": 108,
+          "n_competing_masked": 4099,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 3531,
+              "events_masked": 59,
+              "crude_pct": 1.67
+            },
+            "Class_2": {
+              "n_masked": 322,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 402,
+              "events_masked": 40,
+              "crude_pct": 9.95
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 5.212,
+          "ci_low": 3.438,
+          "ci_high": 7.899,
+          "p_value": 7.217e-15,
+          "c2_vs_c1_sHR": 1.335,
+          "c2_ci_low": 0.653,
+          "c2_ci_high": 2.727,
+          "c2_p_value": 0.4285
+        },
+        "still_in_index_icu_at_72h_subset": {
+          "n_at_risk_masked": 4255,
+          "n_events_masked": 109,
+          "n_competing_masked": 3931,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 3531,
+              "events_masked": 60,
+              "crude_pct": 1.7
+            },
+            "Class_2": {
+              "n_masked": 322,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 402,
+              "events_masked": 40,
+              "crude_pct": 9.95
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 5.125,
+          "ci_low": 3.387,
+          "ci_high": 7.756,
+          "p_value": 1.051e-14,
+          "c2_vs_c1_sHR": 1.317,
+          "c2_ci_low": 0.646,
+          "c2_ci_high": 2.687,
+          "c2_p_value": 0.4485
+        },
+        "strict_crrt_28d_dual_comp": {
+          "n_at_risk_masked": 7770,
+          "n_events_masked": 60,
+          "n_competing_masked": 7437,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 6739,
+              "events_masked": 31,
+              "crude_pct": 0.46
+            },
+            "Class_2": {
+              "n_masked": 502,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 529,
+              "events_masked": 22,
+              "crude_pct": 4.16
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 5.781,
+          "ci_low": 3.107,
+          "ci_high": 10.754,
+          "p_value": 3.025e-08,
+          "c2_vs_c1_sHR": 1.958,
+          "c2_ci_low": 0.863,
+          "c2_ci_high": 4.444,
+          "c2_p_value": 0.108
+        },
+        "high_treatment_coverage_hosp_ge50pct": {
+          "n_at_risk_masked": 7097,
+          "n_events_masked": 109,
+          "n_competing_masked": 6753,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 6152,
+              "events_masked": 60,
+              "crude_pct": 0.98
+            },
+            "Class_2": {
+              "n_masked": 456,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 489,
+              "events_masked": 40,
+              "crude_pct": 8.18
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 6.296,
+          "ci_low": 4.086,
+          "ci_high": 9.701,
+          "p_value": 7.288e-17,
+          "c2_vs_c1_sHR": 1.423,
+          "c2_ci_low": 0.694,
+          "c2_ci_high": 2.919,
+          "c2_p_value": 0.3356
+        },
+        "high_treatment_coverage_hosp_ge80pct": {
+          "n_at_risk_masked": 6262,
+          "n_events_masked": 105,
+          "n_competing_masked": 5958,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "covariates_dropped_zero_var": [],
+          "crude_by_class": {
+            "Class_1": {
+              "n_masked": 5421,
+              "events_masked": 58,
+              "crude_pct": 1.07
+            },
+            "Class_2": {
+              "n_masked": 407,
+              "events_masked": "<10",
+              "crude_pct": null
+            },
+            "Class_3": {
+              "n_masked": 434,
+              "events_masked": 39,
+              "crude_pct": 8.99
+            }
+          },
+          "converged": true,
+          "c3_vs_c1_sHR": 6.149,
+          "ci_low": 3.938,
+          "ci_high": 9.601,
+          "p_value": 1.346e-15,
+          "c2_vs_c1_sHR": 1.204,
+          "c2_ci_low": 0.565,
+          "c2_ci_high": 2.564,
+          "c2_p_value": 0.6309
+        }
+      },
+      "make28_and_pure_renal_adjusted_rr": {
+        "make28_28d_7cov": {
+          "n_at_risk_masked": 7616,
+          "events_masked": 1080,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "se_type": "HC0_cluster_hospitalid",
+          "c3_vs_c1_RR": 3.094,
+          "ci_low": 2.718,
+          "ci_high": 3.522,
+          "p_value": 1.737e-65,
+          "cluster_boot_n_converged": 1000,
+          "cluster_boot_ci_low": 2.709,
+          "cluster_boot_ci_high": 3.531
+        },
+        "pure_renal_28d_7cov": {
+          "n_at_risk_masked": 7616,
+          "events_masked": 395,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "se_type": "HC0_cluster_hospitalid",
+          "c3_vs_c1_RR": 7.031,
+          "ci_low": 5.881,
+          "ci_high": 8.406,
+          "p_value": 1.29e-101,
+          "cluster_boot_n_converged": 1000,
+          "cluster_boot_ci_low": 5.936,
+          "cluster_boot_ci_high": 8.409
+        },
+        "death_28d_7cov": {
+          "n_at_risk_masked": 7616,
+          "events_masked": 879,
+          "covariates_used": [
+            "age_per_10yr",
+            "gender_male",
+            "baseline_ckd_flag",
+            "has_cardiogenic_shock",
+            "baseline_lactate_imputed",
+            "lactate_missing_flag",
+            "non_renal_sofa_w0"
+          ],
+          "se_type": "HC0_cluster_hospitalid",
+          "c3_vs_c1_RR": 2.272,
+          "ci_low": 1.916,
+          "ci_high": 2.695,
+          "p_value": 4.342e-21,
+          "cluster_boot_n_converged": 1000,
+          "cluster_boot_ci_low": 1.933,
+          "cluster_boot_ci_high": 2.686
+        }
+      }
+    }
+  }
+}
