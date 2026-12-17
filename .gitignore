@@ -57,6 +57,9 @@ results/v5_final/v5_03_csicu_privacy_audit.json
 results/v5_final/mock_test*
 results/v5_final/tmp_*
 results/v5_final/cache/
+results/v6_final/mock_test*
+results/v6_final/tmp_*
+results/v6_final/cache/
 Manuscript_Tables_and_Figures/
 NC_Submission_Package/
 NC_Final_Upload_Bundle/
@@ -65,6 +68,7 @@ submission_*/
 submission_eclinicalmedicine_v3/
 submission_eclinicalmedicine_v4/
 submission_eclinicalmedicine_v5/
+submission_eclinicalmedicine_v6/
 投稿/
 logs/
 Rplots.pdf
@@ -102,6 +106,7 @@ Rplots.pdf
 !results/v5_final/v5_02_unified_48h.json
 !results/v5_final/csicu_masked/
 !results/v5_final/csicu_masked/**
+!results/v6_final/v6_01_targeted_checks.json
 
 # Python / R / OS Artifacts
 .venv/
